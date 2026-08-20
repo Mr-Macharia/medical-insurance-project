@@ -51,3 +51,7 @@ __pycache__/
 # local CopilotKit project state
 .copilotkit/
 
+
+# local agent docs
+AGENTS.md
+DEMO_CHEATSHEET.md
