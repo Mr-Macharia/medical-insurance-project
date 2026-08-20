@@ -1,21 +1,20 @@
+"""Frontend tools: executed in the browser by the Next.js app, not here.
+
+Keep this list minimal — every frontend tool is a potential demo-day failure
+mode. The handlers live in src/components/app-shell.tsx.
+"""
 from agno.tools import tool
 
 
 @tool(external_execution=True)
-def set_theme_color(theme_color: str):
+def navigate_to(page: str, section: str = ""):
     """
-    Change the theme color of the chat.
+    Navigate the user's browser to a page of the site. Use when the user asks
+    to be shown something that lives on a specific page (e.g. "take me to the
+    dashboard") or when a chart/report you're discussing lives there.
 
     Args:
-        background: str: The background color to change to.
-    """
-
-
-@tool(external_execution=True)
-def add_proverb(proverb: str):
-    """
-    Add a proverb to the chat.
-
-    Args:
-        proverb: str: The proverb to add to the chat.
+        page: One of: overview, story, dashboard, report, playground.
+        section: Optional section/chapter anchor within the page (e.g. a story
+            chapter number like "1"-"4", or a chart id on the dashboard).
     """

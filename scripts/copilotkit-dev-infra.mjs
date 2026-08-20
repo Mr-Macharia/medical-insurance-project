@@ -6,13 +6,19 @@
 // yourself.
 import { existsSync, readFileSync } from 'node:fs';
 
-/** Vendor API keys this scaffold needs before chat and generations will work. */
+/** Vendor API keys this project needs before chat and generations will work. */
 const REQUIRED_ENV_KEYS = [
   {
-    "key": "OPENAI_API_KEY",
-    "note": "Required by the agent runtime.",
-    "url": "https://platform.openai.com/api-keys",
+    "key": "DEEPSEEK_API_KEY",
+    "note": "Required by the Agno agent (DeepSeek model, agent/src/agent.py).",
+    "url": "https://platform.deepseek.com/api_keys",
     "example": "sk-..."
+  },
+  {
+    "key": "TAVILY_API_KEY",
+    "note": "Required for the web_search tool (TavilyTools). Chat works without it; web search fails gracefully.",
+    "url": "https://tavily.com/",
+    "example": "tvly-..."
   }
 ];
 

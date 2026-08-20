@@ -1,0 +1,1855 @@
+{
+  "generated_utc": "2026-08-19T09:55:40.945219+00:00",
+  "dataset": {
+    "canonical_csv": "data/processed/medical_insurance_clean.csv",
+    "parquet": "exports/data/medical_insurance_clean.parquet",
+    "rows": 96639,
+    "columns": 64,
+    "grain": "1 row = 1 person-year (cross-sectional snapshot)",
+    "raw_source": "data/medical_insurance.csv (100,000 x 54, snake_case names)"
+  },
+  "columns": [
+    {
+      "name": "Id",
+      "raw_name": "person_id",
+      "dtype": "integer",
+      "role": "Audit",
+      "description": "Member enrollment key. Join key only \u2014 never a model feature.",
+      "engineered": false,
+      "missing_pct": 0.0,
+      "range": {
+        "min": 1.0,
+        "max": 100000.0,
+        "mean": 50012.5362,
+        "median": 50016.0
+      }
+    },
+    {
+      "name": "Age",
+      "raw_name": "age",
+      "dtype": "integer",
+      "role": "Core",
+      "description": "Age in years. Morbidity curve by life stage.",
+      "engineered": false,
+      "missing_pct": 0.0,
+      "range": {
+        "min": 9.0,
+        "max": 100.0,
+        "mean": 48.7469,
+        "median": 48.0
+      }
+    },
+    {
+      "name": "Sex",
+      "raw_name": "sex",
+      "dtype": "string",
+      "role": "Core",
+      "description": "Recorded sex/gender. Morbidity differences, fairness slicing.",
+      "engineered": false,
+      "missing_pct": 0.0,
+      "values": [
+        {
+          "value": "Female",
+          "count": 47546
+        },
+        {
+          "value": "Male",
+          "count": 47150
+        },
+        {
+          "value": "Other",
+          "count": 1943
+        }
+      ]
+    },
+    {
+      "name": "Region",
+      "raw_name": "region",
+      "dtype": "string",
+      "role": "Core",
+      "description": "Kenya geo zone (proxy). Geo-rating, disease burden.",
+      "engineered": false,
+      "missing_pct": 0.0,
+      "values": [
+        {
+          "value": "South",
+          "count": 27040
+        },
+        {
+          "value": "North",
+          "count": 21254
+        },
+        {
+          "value": "East",
+          "count": 19366
+        },
+        {
+          "value": "West",
+          "count": 17293
+        },
+        {
+          "value": "Central",
+          "count": 11686
+        }
+      ]
+    },
+    {
+      "name": "Urban / Rural",
+      "raw_name": "urban_rural",
+      "dtype": "string",
+      "role": "Core",
+      "description": "Settlement type (Urban/Suburban/Rural). Access and utilization pattern.",
+      "engineered": false,
+      "missing_pct": 0.0,
+      "values": [
+        {
+          "value": "Urban",
+          "count": 58014
+        },
+        {
+          "value": "Suburban",
+          "count": 24174
+        },
+        {
+          "value": "Rural",
+          "count": 14451
+        }
+      ]
+    },
+    {
+      "name": "Income",
+      "raw_name": "income",
+      "dtype": "decimal",
+      "role": "Core",
+      "description": "Annual income. Affordability and plan choice.",
+      "engineered": false,
+      "missing_pct": 0.0,
+      "range": {
+        "min": 1100.0,
+        "max": 1061800.0,
+        "mean": 49907.0499,
+        "median": 36300.0
+      }
+    },
+    {
+      "name": "Education (Qualification)",
+      "raw_name": "education",
+      "dtype": "string",
+      "role": "Supporting",
+      "description": "Highest attainment. Health literacy / SES proxy.",
+      "engineered": false,
+      "missing_pct": 0.0,
+      "values": [
+        {
+          "value": "Bachelors",
+          "count": 27190
+        },
+        {
+          "value": "College",
+          "count": 24325
+        },
+        {
+          "value": "High School",
+          "count": 24107
+        },
+        {
+          "value": "Masters",
+          "count": 13260
+        },
+        {
+          "value": "Primary",
+          "count": 4948
+        },
+        {
+          "value": "Doctorate",
+          "count": 2809
+        }
+      ]
+    },
+    {
+      "name": "Marital Status",
+      "raw_name": "marital_status",
+      "dtype": "string",
+      "role": "Supporting",
+      "description": "Legal status. Household unit, adherence.",
+      "engineered": false,
+      "missing_pct": 0.0,
+      "values": [
+        {
+          "value": "Married",
+          "count": 51438
+        },
+        {
+          "value": "Single",
+          "count": 34541
+        },
+        {
+          "value": "Divorced",
+          "count": 6760
+        },
+        {
+          "value": "Widowed",
+          "count": 3900
+        }
+      ]
+    },
+    {
+      "name": "Employment Status",
+      "raw_name": "employment_status",
+      "dtype": "string",
+      "role": "Core",
+      "description": "Work status. Group vs individual scheme segment. NOTE: 0% 'Employed' at age 70+ by construction (recoded to Retired in cleaning).",
+      "engineered": false,
+      "missing_pct": 0.0,
+      "values": [
+        {
+          "value": "Employed",
+          "count": 48791
+        },
+        {
+          "value": "Retired",
+          "count": 23803
+        },
+        {
+          "value": "Unemployed",
+          "count": 12521
+        },
+        {
+          "value": "Self-employed",
+          "count": 11524
+        }
+      ]
+    },
+    {
+      "name": "Household Size",
+      "raw_name": "household_size",
+      "dtype": "integer",
+      "role": "Supporting",
+      "description": "Persons in household. Family package sizing.",
+      "engineered": false,
+      "missing_pct": 0.0,
+      "values": [
+        {
+          "value": 2,
+          "count": 37419
+        },
+        {
+          "value": 3,
+          "count": 26156
+        },
+        {
+          "value": 1,
+          "count": 18494
+        },
+        {
+          "value": 4,
+          "count": 10639
+        },
+        {
+          "value": 5,
+          "count": 3098
+        },
+        {
+          "value": 6,
+          "count": 691
+        },
+        {
+          "value": 7,
+          "count": 126
+        },
+        {
+          "value": 8,
+          "count": 13
+        },
+        {
+          "value": 9,
+          "count": 3
+        }
+      ]
+    },
+    {
+      "name": "Dependents",
+      "raw_name": "dependents",
+      "dtype": "integer",
+      "role": "Core",
+      "description": "Covered dependents. Dependent multiplier pricing.",
+      "engineered": false,
+      "missing_pct": 0.0,
+      "values": [
+        {
+          "value": 0,
+          "count": 39422
+        },
+        {
+          "value": 1,
+          "count": 35242
+        },
+        {
+          "value": 2,
+          "count": 15859
+        },
+        {
+          "value": 3,
+          "count": 4779
+        },
+        {
+          "value": 4,
+          "count": 1087
+        },
+        {
+          "value": 5,
+          "count": 220
+        },
+        {
+          "value": 6,
+          "count": 27
+        },
+        {
+          "value": 7,
+          "count": 3
+        }
+      ]
+    },
+    {
+      "name": "BMI",
+      "raw_name": "bmi",
+      "dtype": "decimal",
+      "role": "Supporting",
+      "description": "Body mass index. Obesity risk (cutoff 30), metabolic load.",
+      "engineered": false,
+      "missing_pct": 0.0,
+      "range": {
+        "min": 12.0,
+        "max": 50.4,
+        "mean": 26.9935,
+        "median": 27.0
+      }
+    },
+    {
+      "name": "Smoker Status",
+      "raw_name": "smoker",
+      "dtype": "string",
+      "role": "Core",
+      "description": "Never/Former/Current. Major cost multiplier (2.17x lift into top decile).",
+      "engineered": false,
+      "missing_pct": 0.0,
+      "values": [
+        {
+          "value": "Never",
+          "count": 67408
+        },
+        {
+          "value": "Former",
+          "count": 17554
+        },
+        {
+          "value": "Current",
+          "count": 11677
+        }
+      ]
+    },
+    {
+      "name": "Alcohol Frequency",
+      "raw_name": "alcohol_freq",
+      "dtype": "string",
+      "role": "Supporting",
+      "description": "Drinking frequency. CAVEAT: 30.08% was missing and imputed to 'Non Alcoholic'; do not use for underwriting.",
+      "engineered": false,
+      "missing_pct": 0.0,
+      "values": [
+        {
+          "value": "Occasional",
+          "count": 43542
+        },
+        {
+          "value": "Non Alcoholic",
+          "count": 29092
+        },
+        {
+          "value": "Weekly",
+          "count": 19172
+        },
+        {
+          "value": "Daily",
+          "count": 4833
+        }
+      ]
+    },
+    {
+      "name": "Visits in Last Year",
+      "raw_name": "visits_last_year",
+      "dtype": "integer",
+      "role": "Core",
+      "description": "Outpatient visits, last 12 months. Utilization intensity.",
+      "engineered": false,
+      "missing_pct": 0.0,
+      "values": [
+        {
+          "value": 1,
+          "count": 27082
+        },
+        {
+          "value": 2,
+          "count": 22154
+        },
+        {
+          "value": 0,
+          "count": 19154
+        },
+        {
+          "value": 3,
+          "count": 13518
+        },
+        {
+          "value": 4,
+          "count": 7380
+        },
+        {
+          "value": 5,
+          "count": 3539
+        },
+        {
+          "value": 6,
+          "count": 1775
+        },
+        {
+          "value": 7,
+          "count": 964
+        },
+        {
+          "value": 8,
+          "count": 464
+        },
+        {
+          "value": 9,
+          "count": 268
+        },
+        {
+          "value": 10,
+          "count": 142
+        },
+        {
+          "value": 11,
+          "count": 76
+        },
+        {
+          "value": 12,
+          "count": 51
+        },
+        {
+          "value": 13,
+          "count": 24
+        },
+        {
+          "value": 14,
+          "count": 18
+        },
+        {
+          "value": 15,
+          "count": 12
+        },
+        {
+          "value": 17,
+          "count": 6
+        },
+        {
+          "value": 16,
+          "count": 5
+        },
+        {
+          "value": 18,
+          "count": 4
+        },
+        {
+          "value": 19,
+          "count": 1
+        },
+        {
+          "value": 25,
+          "count": 1
+        },
+        {
+          "value": 22,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "Hospitalizations in Last 3 Years",
+      "raw_name": "hospitalizations_last_3yrs",
+      "dtype": "integer",
+      "role": "Core",
+      "description": "Inpatient admissions, 36 months. Strongest tail predictor (3.0x top-decile lift).",
+      "engineered": false,
+      "missing_pct": 0.0,
+      "values": [
+        {
+          "value": 0,
+          "count": 87973
+        },
+        {
+          "value": 1,
+          "count": 8290
+        },
+        {
+          "value": 2,
+          "count": 368
+        },
+        {
+          "value": 3,
+          "count": 8
+        }
+      ]
+    },
+    {
+      "name": "Days Hospitalized in Last 3 Years",
+      "raw_name": "days_hospitalized_last_3yrs",
+      "dtype": "integer",
+      "role": "Supporting",
+      "description": "Inpatient bed-days, 36 months. Inpatient severity.",
+      "engineered": false,
+      "missing_pct": 0.0,
+      "values": [
+        {
+          "value": 0,
+          "count": 87973
+        },
+        {
+          "value": 2,
+          "count": 1272
+        },
+        {
+          "value": 6,
+          "count": 1230
+        },
+        {
+          "value": 4,
+          "count": 1229
+        },
+        {
+          "value": 3,
+          "count": 1202
+        },
+        {
+          "value": 1,
+          "count": 1180
+        },
+        {
+          "value": 7,
+          "count": 1171
+        },
+        {
+          "value": 5,
+          "count": 1156
+        },
+        {
+          "value": 8,
+          "count": 63
+        },
+        {
+          "value": 12,
+          "count": 56
+        },
+        {
+          "value": 14,
+          "count": 53
+        },
+        {
+          "value": 10,
+          "count": 48
+        },
+        {
+          "value": 9,
+          "count": 3
+        },
+        {
+          "value": 18,
+          "count": 1
+        },
+        {
+          "value": 21,
+          "count": 1
+        },
+        {
+          "value": 15,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "Medication Count",
+      "raw_name": "medication_count",
+      "dtype": "integer",
+      "role": "Core",
+      "description": "Active prescriptions. Polypharmacy / chronic burden.",
+      "engineered": false,
+      "missing_pct": 0.0,
+      "values": [
+        {
+          "value": 1,
+          "count": 32618
+        },
+        {
+          "value": 0,
+          "count": 30928
+        },
+        {
+          "value": 2,
+          "count": 19430
+        },
+        {
+          "value": 3,
+          "count": 8743
+        },
+        {
+          "value": 4,
+          "count": 3376
+        },
+        {
+          "value": 5,
+          "count": 1062
+        },
+        {
+          "value": 6,
+          "count": 342
+        },
+        {
+          "value": 7,
+          "count": 99
+        },
+        {
+          "value": 8,
+          "count": 29
+        },
+        {
+          "value": 9,
+          "count": 10
+        },
+        {
+          "value": 11,
+          "count": 1
+        },
+        {
+          "value": 10,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "Systolic Blood Pressure",
+      "raw_name": "systolic_bp",
+      "dtype": "decimal",
+      "role": "Supporting",
+      "description": "Systolic BP. HTN control; uncontrolled > 140.",
+      "engineered": false,
+      "missing_pct": 0.0,
+      "range": {
+        "min": 63.0,
+        "max": 183.0,
+        "mean": 118.4382,
+        "median": 117.0
+      }
+    },
+    {
+      "name": "Diastolic Blood Pressure",
+      "raw_name": "diastolic_bp",
+      "dtype": "decimal",
+      "role": "Supporting",
+      "description": "Diastolic BP. Uncontrolled > 90.",
+      "engineered": false,
+      "missing_pct": 0.0,
+      "range": {
+        "min": 40.0,
+        "max": 114.0,
+        "mean": 73.7887,
+        "median": 73.0
+      }
+    },
+    {
+      "name": "LDL Cholesterol",
+      "raw_name": "ldl",
+      "dtype": "decimal",
+      "role": "Supporting",
+      "description": "LDL mg/dL. Dyslipidemia, CV risk.",
+      "engineered": false,
+      "missing_pct": 0.0,
+      "range": {
+        "min": 30.0,
+        "max": 248.3,
+        "mean": 120.2258,
+        "median": 120.3
+      }
+    },
+    {
+      "name": "HbA1c Level",
+      "raw_name": "hba1c",
+      "dtype": "decimal",
+      "role": "Supporting",
+      "description": "HbA1c %. Diabetes control; uncontrolled >= 6.5.",
+      "engineered": false,
+      "missing_pct": 0.0,
+      "range": {
+        "min": 3.54,
+        "max": 11.94,
+        "mean": 5.6069,
+        "median": 5.44
+      }
+    },
+    {
+      "name": "Plan Type",
+      "raw_name": "plan_type",
+      "dtype": "string",
+      "role": "Core",
+      "description": "Network structure (PPO/HMO/EPO/POS). Gatekeeping vs open access.",
+      "engineered": false,
+      "missing_pct": 0.0,
+      "values": [
+        {
+          "value": "PPO",
+          "count": 33978
+        },
+        {
+          "value": "HMO",
+          "count": 33522
+        },
+        {
+          "value": "EPO",
+          "count": 14662
+        },
+        {
+          "value": "POS",
+          "count": 14477
+        }
+      ]
+    },
+    {
+      "name": "Network Tier",
+      "raw_name": "network_tier",
+      "dtype": "string",
+      "role": "Core",
+      "description": "Benefit richness (Bronze/Silver/Gold/Platinum). Actuarial value, selection.",
+      "engineered": false,
+      "missing_pct": 0.0,
+      "values": [
+        {
+          "value": "Silver",
+          "count": 38841
+        },
+        {
+          "value": "Bronze",
+          "count": 28913
+        },
+        {
+          "value": "Gold",
+          "count": 19199
+        },
+        {
+          "value": "Platinum",
+          "count": 9686
+        }
+      ]
+    },
+    {
+      "name": "Deductible",
+      "raw_name": "deductible",
+      "dtype": "integer",
+      "role": "Supporting",
+      "description": "Annual deductible (500/1000/2000/5000). Cost-sharing.",
+      "engineered": false,
+      "missing_pct": 0.0,
+      "values": [
+        {
+          "value": 1000,
+          "count": 38507
+        },
+        {
+          "value": 500,
+          "count": 33864
+        },
+        {
+          "value": 2000,
+          "count": 19433
+        },
+        {
+          "value": 5000,
+          "count": 4835
+        }
+      ]
+    },
+    {
+      "name": "Copay",
+      "raw_name": "copay",
+      "dtype": "integer",
+      "role": "Supporting",
+      "description": "Per-visit copay (10/20/30/50). Outpatient steering.",
+      "engineered": false,
+      "missing_pct": 0.0,
+      "values": [
+        {
+          "value": 10,
+          "count": 38692
+        },
+        {
+          "value": 20,
+          "count": 33732
+        },
+        {
+          "value": 30,
+          "count": 19250
+        },
+        {
+          "value": 50,
+          "count": 4965
+        }
+      ]
+    },
+    {
+      "name": "Policy Term (Years)",
+      "raw_name": "policy_term_years",
+      "dtype": "integer",
+      "role": "Supporting",
+      "description": "Policy tenure. Persistency.",
+      "engineered": false,
+      "missing_pct": 0.0,
+      "values": [
+        {
+          "value": 9,
+          "count": 9783
+        },
+        {
+          "value": 4,
+          "count": 9721
+        },
+        {
+          "value": 6,
+          "count": 9721
+        },
+        {
+          "value": 2,
+          "count": 9717
+        },
+        {
+          "value": 8,
+          "count": 9698
+        },
+        {
+          "value": 10,
+          "count": 9694
+        },
+        {
+          "value": 3,
+          "count": 9673
+        },
+        {
+          "value": 7,
+          "count": 9640
+        },
+        {
+          "value": 5,
+          "count": 9593
+        },
+        {
+          "value": 1,
+          "count": 9399
+        }
+      ]
+    },
+    {
+      "name": "Policy Changes in Last 2 Years",
+      "raw_name": "policy_changes_last_2yrs",
+      "dtype": "integer",
+      "role": "Supporting",
+      "description": "Endorsements count. Churn / anti-selection signal.",
+      "engineered": false,
+      "missing_pct": 0.0,
+      "values": [
+        {
+          "value": 0,
+          "count": 91839
+        },
+        {
+          "value": 1,
+          "count": 4688
+        },
+        {
+          "value": 2,
+          "count": 112
+        }
+      ]
+    },
+    {
+      "name": "Provider Quality Rating",
+      "raw_name": "provider_quality",
+      "dtype": "decimal",
+      "role": "Core",
+      "description": "Hospital quality rating (1.5-5.0, mean 3.6). Identical across tiers.",
+      "engineered": false,
+      "missing_pct": 0.0,
+      "range": {
+        "min": 1.5,
+        "max": 5.0,
+        "mean": 3.5991,
+        "median": 3.6
+      }
+    },
+    {
+      "name": "Risk Score",
+      "raw_name": "risk_score",
+      "dtype": "decimal",
+      "role": "Leakage/Audit",
+      "description": "Composite rule score (0-1). Deterministic with Is High Risk (threshold 0.60) \u2014 exclude from models.",
+      "engineered": false,
+      "missing_pct": 0.0,
+      "range": {
+        "min": 0.0,
+        "max": 1.0,
+        "mean": 0.5315,
+        "median": 0.5165
+      }
+    },
+    {
+      "name": "Annual Medical Cost",
+      "raw_name": "annual_medical_cost",
+      "dtype": "decimal",
+      "role": "Core Target",
+      "description": "Total annual medical spend. Primary regression target.",
+      "engineered": false,
+      "missing_pct": 0.0,
+      "range": {
+        "min": 55.55,
+        "max": 65724.9,
+        "mean": 3033.3254,
+        "median": 2102.51
+      }
+    },
+    {
+      "name": "Annual Premium",
+      "raw_name": "annual_premium",
+      "dtype": "decimal",
+      "role": "Supporting",
+      "description": "Annual premium. CAVEAT: recovered formula of cost (200 + 0.01*Deductible + tier_rate*Cost, r=0.965) \u2014 never a risk price; exclude from models.",
+      "engineered": false,
+      "missing_pct": 0.0,
+      "range": {
+        "min": 211.67,
+        "max": 10962.55,
+        "mean": 585.245,
+        "median": 466.15
+      }
+    },
+    {
+      "name": "Monthly Premium",
+      "raw_name": "monthly_premium",
+      "dtype": "decimal",
+      "role": "Leakage/Derived",
+      "description": "Annual Premium / 12 (deterministic identity).",
+      "engineered": false,
+      "missing_pct": 0.0,
+      "range": {
+        "min": 17.64,
+        "max": 913.55,
+        "mean": 48.7704,
+        "median": 38.85
+      }
+    },
+    {
+      "name": "Claims Count",
+      "raw_name": "claims_count",
+      "dtype": "integer",
+      "role": "Supporting",
+      "description": "Annual claims count. Frequency component. 37.7% of spenders had 0 claims.",
+      "engineered": false,
+      "missing_pct": 0.0,
+      "values": [
+        {
+          "value": 0,
+          "count": 36342
+        },
+        {
+          "value": 1,
+          "count": 21551
+        },
+        {
+          "value": 2,
+          "count": 15925
+        },
+        {
+          "value": 3,
+          "count": 9403
+        },
+        {
+          "value": 4,
+          "count": 5334
+        },
+        {
+          "value": 5,
+          "count": 3073
+        },
+        {
+          "value": 6,
+          "count": 1844
+        },
+        {
+          "value": 7,
+          "count": 1108
+        },
+        {
+          "value": 8,
+          "count": 720
+        },
+        {
+          "value": 9,
+          "count": 494
+        },
+        {
+          "value": 10,
+          "count": 294
+        },
+        {
+          "value": 11,
+          "count": 209
+        },
+        {
+          "value": 12,
+          "count": 136
+        },
+        {
+          "value": 13,
+          "count": 91
+        },
+        {
+          "value": 14,
+          "count": 48
+        },
+        {
+          "value": 15,
+          "count": 32
+        },
+        {
+          "value": 16,
+          "count": 14
+        },
+        {
+          "value": 17,
+          "count": 11
+        },
+        {
+          "value": 19,
+          "count": 4
+        },
+        {
+          "value": 18,
+          "count": 3
+        },
+        {
+          "value": 20,
+          "count": 2
+        },
+        {
+          "value": 23,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "Average Claim Amount",
+      "raw_name": "avg_claim_amount",
+      "dtype": "decimal",
+      "role": "Supporting",
+      "description": "Paid amount per claim = Total Claims Paid / Claims Count.",
+      "engineered": false,
+      "missing_pct": 0.0,
+      "range": {
+        "min": 0.0,
+        "max": 30010.53,
+        "mean": 661.6145,
+        "median": 321.81
+      }
+    },
+    {
+      "name": "Total Claims Paid",
+      "raw_name": "total_claims_paid",
+      "dtype": "decimal",
+      "role": "Leakage/Derived",
+      "description": "Claims Count x Average Claim Amount (deterministic identity).",
+      "engineered": false,
+      "missing_pct": 0.0,
+      "range": {
+        "min": 0.0,
+        "max": 72517.95,
+        "mean": 1389.4299,
+        "median": 651.69
+      }
+    },
+    {
+      "name": "Chronic Conditions Count",
+      "raw_name": "chronic_count",
+      "dtype": "integer",
+      "role": "Core",
+      "description": "Count of the 10 chronic flags below. Strongest single cost driver (eta^2 8.76%).",
+      "engineered": false,
+      "missing_pct": 0.0,
+      "values": [
+        {
+          "value": 0,
+          "count": 44818
+        },
+        {
+          "value": 1,
+          "count": 36323
+        },
+        {
+          "value": 2,
+          "count": 12768
+        },
+        {
+          "value": 3,
+          "count": 2405
+        },
+        {
+          "value": 4,
+          "count": 316
+        },
+        {
+          "value": 5,
+          "count": 8
+        },
+        {
+          "value": 6,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "Hypertension",
+      "raw_name": "hypertension",
+      "dtype": "integer",
+      "role": "Core",
+      "description": "Diagnosed hypertension. Highest-prevalence cost driver (20.4% of book, 26.8% of spend).",
+      "engineered": false,
+      "missing_pct": 0.0,
+      "values": [
+        {
+          "value": 0,
+          "count": 76897
+        },
+        {
+          "value": 1,
+          "count": 19742
+        }
+      ]
+    },
+    {
+      "name": "Diabetes",
+      "raw_name": "diabetes",
+      "dtype": "integer",
+      "role": "Core",
+      "description": "Diagnosed diabetes. Core disease-management candidate.",
+      "engineered": false,
+      "missing_pct": 0.0,
+      "values": [
+        {
+          "value": 0,
+          "count": 88298
+        },
+        {
+          "value": 1,
+          "count": 8341
+        }
+      ]
+    },
+    {
+      "name": "Asthma",
+      "raw_name": "asthma",
+      "dtype": "integer",
+      "role": "Supporting",
+      "description": "Diagnosed asthma. Respiratory utilization.",
+      "engineered": false,
+      "missing_pct": 0.0,
+      "values": [
+        {
+          "value": 0,
+          "count": 90931
+        },
+        {
+          "value": 1,
+          "count": 5708
+        }
+      ]
+    },
+    {
+      "name": "COPD",
+      "raw_name": "copd",
+      "dtype": "integer",
+      "role": "Supporting",
+      "description": "Diagnosed COPD. High severity.",
+      "engineered": false,
+      "missing_pct": 0.0,
+      "values": [
+        {
+          "value": 0,
+          "count": 93159
+        },
+        {
+          "value": 1,
+          "count": 3480
+        }
+      ]
+    },
+    {
+      "name": "Cardiovascular Disease",
+      "raw_name": "cardiovascular_disease",
+      "dtype": "integer",
+      "role": "Core",
+      "description": "CAD/HF/stroke. Catastrophic cost driver.",
+      "engineered": false,
+      "missing_pct": 0.0,
+      "values": [
+        {
+          "value": 0,
+          "count": 91651
+        },
+        {
+          "value": 1,
+          "count": 4988
+        }
+      ]
+    },
+    {
+      "name": "Cancer History",
+      "raw_name": "cancer_history",
+      "dtype": "integer",
+      "role": "Supporting",
+      "description": "Prior cancer. High severity, reinsurance relevance.",
+      "engineered": false,
+      "missing_pct": 0.0,
+      "values": [
+        {
+          "value": 0,
+          "count": 94544
+        },
+        {
+          "value": 1,
+          "count": 2095
+        }
+      ]
+    },
+    {
+      "name": "Kidney Disease",
+      "raw_name": "kidney_disease",
+      "dtype": "integer",
+      "role": "Supporting",
+      "description": "Chronic kidney disease. Rare, high severity.",
+      "engineered": false,
+      "missing_pct": 0.0,
+      "values": [
+        {
+          "value": 0,
+          "count": 95223
+        },
+        {
+          "value": 1,
+          "count": 1416
+        }
+      ]
+    },
+    {
+      "name": "Liver Disease",
+      "raw_name": "liver_disease",
+      "dtype": "integer",
+      "role": "Supporting",
+      "description": "Diagnosed liver disease. Highest marginal cost per member (+1,039).",
+      "engineered": false,
+      "missing_pct": 0.0,
+      "values": [
+        {
+          "value": 0,
+          "count": 95200
+        },
+        {
+          "value": 1,
+          "count": 1439
+        }
+      ]
+    },
+    {
+      "name": "Arthritis",
+      "raw_name": "arthritis",
+      "dtype": "integer",
+      "role": "Supporting",
+      "description": "Diagnosed arthritis. Musculoskeletal cost.",
+      "engineered": false,
+      "missing_pct": 0.0,
+      "values": [
+        {
+          "value": 0,
+          "count": 86122
+        },
+        {
+          "value": 1,
+          "count": 10517
+        }
+      ]
+    },
+    {
+      "name": "Mental Health Condition",
+      "raw_name": "mental_health",
+      "dtype": "integer",
+      "role": "Core",
+      "description": "Mental health condition (13.1% of book, 17.5% of spend).",
+      "engineered": false,
+      "missing_pct": 0.0,
+      "values": [
+        {
+          "value": 0,
+          "count": 83981
+        },
+        {
+          "value": 1,
+          "count": 12658
+        }
+      ]
+    },
+    {
+      "name": "Imaging Procedures Count",
+      "raw_name": "proc_imaging_count",
+      "dtype": "integer",
+      "role": "Supporting",
+      "description": "Imaging procedures. Diagnostic intensity.",
+      "engineered": false,
+      "missing_pct": 0.0,
+      "values": [
+        {
+          "value": 0,
+          "count": 59481
+        },
+        {
+          "value": 1,
+          "count": 27539
+        },
+        {
+          "value": 2,
+          "count": 7602
+        },
+        {
+          "value": 3,
+          "count": 1613
+        },
+        {
+          "value": 4,
+          "count": 340
+        },
+        {
+          "value": 5,
+          "count": 52
+        },
+        {
+          "value": 6,
+          "count": 10
+        },
+        {
+          "value": 7,
+          "count": 2
+        }
+      ]
+    },
+    {
+      "name": "Surgical Procedures Count",
+      "raw_name": "proc_surgery_count",
+      "dtype": "integer",
+      "role": "Core",
+      "description": "Surgical procedures. Direct link to tail cost.",
+      "engineered": false,
+      "missing_pct": 0.0,
+      "values": [
+        {
+          "value": 0,
+          "count": 84503
+        },
+        {
+          "value": 1,
+          "count": 9483
+        },
+        {
+          "value": 2,
+          "count": 2129
+        },
+        {
+          "value": 3,
+          "count": 445
+        },
+        {
+          "value": 4,
+          "count": 74
+        },
+        {
+          "value": 5,
+          "count": 4
+        },
+        {
+          "value": 6,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "name": "Physiotherapy Procedures Count",
+      "raw_name": "proc_physio_count",
+      "dtype": "integer",
+      "role": "Supporting",
+      "description": "Physio sessions. Rehab / musculoskeletal.",
+      "engineered": false,
+      "missing_pct": 0.0,
+      "values": [
+        {
+          "value": 0,
+          "count": 59448
+        },
+        {
+          "value": 1,
+          "count": 27589
+        },
+        {
+          "value": 2,
+          "count": 7634
+        },
+        {
+          "value": 3,
+          "count": 1604
+        },
+        {
+          "value": 4,
+          "count": 306
+        },
+        {
+          "value": 5,
+          "count": 48
+        },
+        {
+          "value": 6,
+          "count": 7
+        },
+        {
+          "value": 7,
+          "count": 3
+        }
+      ]
+    },
+    {
+      "name": "Consultation Procedures Count",
+      "raw_name": "proc_consult_count",
+      "dtype": "integer",
+      "role": "Supporting",
+      "description": "Specialist consultations. Referral steering.",
+      "engineered": false,
+      "missing_pct": 0.0,
+      "values": [
+        {
+          "value": 0,
+          "count": 59543
+        },
+        {
+          "value": 1,
+          "count": 27458
+        },
+        {
+          "value": 2,
+          "count": 7573
+        },
+        {
+          "value": 3,
+          "count": 1640
+        },
+        {
+          "value": 4,
+          "count": 355
+        },
+        {
+          "value": 5,
+          "count": 53
+        },
+        {
+          "value": 6,
+          "count": 14
+        },
+        {
+          "value": 7,
+          "count": 3
+        }
+      ]
+    },
+    {
+      "name": "Lab Procedures Count",
+      "raw_name": "proc_lab_count",
+      "dtype": "integer",
+      "role": "Supporting",
+      "description": "Lab tests. Correlates with chronic burden.",
+      "engineered": false,
+      "missing_pct": 0.0,
+      "values": [
+        {
+          "value": 0,
+          "count": 59428
+        },
+        {
+          "value": 1,
+          "count": 27608
+        },
+        {
+          "value": 2,
+          "count": 7565
+        },
+        {
+          "value": 3,
+          "count": 1645
+        },
+        {
+          "value": 4,
+          "count": 326
+        },
+        {
+          "value": 5,
+          "count": 56
+        },
+        {
+          "value": 6,
+          "count": 8
+        },
+        {
+          "value": 7,
+          "count": 3
+        }
+      ]
+    },
+    {
+      "name": "Is High Risk",
+      "raw_name": "is_high_risk",
+      "dtype": "integer",
+      "role": "Core Target",
+      "description": "High-risk flag, exactly Risk Score >= 0.60 \u2014 deterministic, exclude from models.",
+      "engineered": false,
+      "missing_pct": 0.0,
+      "values": [
+        {
+          "value": 0,
+          "count": 59924
+        },
+        {
+          "value": 1,
+          "count": 36715
+        }
+      ]
+    },
+    {
+      "name": "Had Major Procedure",
+      "raw_name": "had_major_procedure",
+      "dtype": "integer",
+      "role": "Supporting",
+      "description": "Major surgery/procedure flag (17%). High-severity event.",
+      "engineered": false,
+      "missing_pct": 0.0,
+      "values": [
+        {
+          "value": 0,
+          "count": 80206
+        },
+        {
+          "value": 1,
+          "count": 16433
+        }
+      ]
+    },
+    {
+      "name": "Plan Type (Full Name)",
+      "raw_name": null,
+      "dtype": "string",
+      "role": "Engineered",
+      "description": "Plan Type acronym expanded to full name (HMO/PPO/EPO/POS).",
+      "engineered": true,
+      "missing_pct": 0.0,
+      "definition": "Plan Type acronym expanded to full name (HMO/PPO/EPO/POS).",
+      "source_notebook": "02_data_observation_v2.ipynb",
+      "values": [
+        {
+          "value": "PPO (Preferred Provider Organization)",
+          "count": 33978
+        },
+        {
+          "value": "HMO (Health Maintenance Organization)",
+          "count": 33522
+        },
+        {
+          "value": "EPO (Exclusive Provider Organization)",
+          "count": 14662
+        },
+        {
+          "value": "POS (Point of Service)",
+          "count": 14477
+        }
+      ]
+    },
+    {
+      "name": "Age Cohort (10y)",
+      "raw_name": null,
+      "dtype": "string",
+      "role": "Engineered",
+      "description": "pd.cut(Age, [-1,15,29,39,49,59,69,120]) \u2014 0-15 Minors \u2026 70+ Seniors.",
+      "engineered": true,
+      "missing_pct": 0.0,
+      "definition": "pd.cut(Age, [-1,15,29,39,49,59,69,120]) \u2014 0-15 Minors \u2026 70+ Seniors.",
+      "source_notebook": "02_data_observation_v2.ipynb",
+      "values": [
+        {
+          "value": "40-49 (40s)",
+          "count": 24025
+        },
+        {
+          "value": "50-59 (50s)",
+          "count": 22276
+        },
+        {
+          "value": "30-39 (Mid-30s)",
+          "count": 17826
+        },
+        {
+          "value": "60-69 (60s)",
+          "count": 14325
+        },
+        {
+          "value": "16-29 (Youth)",
+          "count": 9685
+        },
+        {
+          "value": "70+ (Seniors 70+)",
+          "count": 8491
+        },
+        {
+          "value": "0-15 (Minors)",
+          "count": 11
+        }
+      ]
+    },
+    {
+      "name": "Glycemic Status",
+      "raw_name": null,
+      "dtype": "string",
+      "role": "Engineered",
+      "description": "HbA1c Level >= 6.5 -> 'Diabetic', else normal/pre-DM label.",
+      "engineered": true,
+      "missing_pct": 0.0,
+      "definition": "HbA1c Level >= 6.5 -> 'Diabetic', else normal/pre-DM label.",
+      "source_notebook": "02_data_observation_v2.ipynb",
+      "values": [
+        {
+          "value": "HbA1c < 6.5% (Normal/Pre-DM)",
+          "count": 89153
+        },
+        {
+          "value": "HbA1c >= 6.5% (Diabetic)",
+          "count": 7486
+        }
+      ]
+    },
+    {
+      "name": "Diagnosis Status",
+      "raw_name": null,
+      "dtype": "string",
+      "role": "Engineered",
+      "description": "Diabetes == 1 -> 'Diagnosed Diabetic', else 'No Diagnosis Flag'.",
+      "engineered": true,
+      "missing_pct": 0.0,
+      "definition": "Diabetes == 1 -> 'Diagnosed Diabetic', else 'No Diagnosis Flag'.",
+      "source_notebook": "02_data_observation_v2.ipynb",
+      "values": [
+        {
+          "value": "No Diagnosis Flag",
+          "count": 88298
+        },
+        {
+          "value": "Diagnosed Diabetic",
+          "count": 8341
+        }
+      ]
+    },
+    {
+      "name": "Diabetes Clinical Quadrant",
+      "raw_name": null,
+      "dtype": "string",
+      "role": "Engineered",
+      "description": "2x2 of Glycemic Status x Diagnosis Status; quadrant 2 = undiagnosed diabetic.",
+      "engineered": true,
+      "missing_pct": 0.0,
+      "definition": "2x2 of Glycemic Status x Diagnosis Status; quadrant 2 = undiagnosed diabetic.",
+      "source_notebook": "02_data_observation_v2.ipynb",
+      "values": [
+        {
+          "value": "1. Non-Diabetic / Normal",
+          "count": 88025
+        },
+        {
+          "value": "4. Uncontrolled Diagnosed Diabetic",
+          "count": 7213
+        },
+        {
+          "value": "3. Controlled Diagnosed Diabetic",
+          "count": 1128
+        },
+        {
+          "value": "2. UNDIAGNOSED DIABETIC (Silent Risk)",
+          "count": 273
+        }
+      ]
+    },
+    {
+      "name": "Alcohol_Missing",
+      "raw_name": null,
+      "dtype": "boolean",
+      "role": "Engineered",
+      "description": "True when Alcohol Frequency was missing in raw data (30.08% of rows).",
+      "engineered": true,
+      "missing_pct": 0.0,
+      "definition": "True when Alcohol Frequency was missing in raw data (30.08% of rows).",
+      "source_notebook": "02_data_observation_v2.ipynb",
+      "values": [
+        {
+          "value": false,
+          "count": 67547
+        },
+        {
+          "value": true,
+          "count": 29092
+        }
+      ]
+    },
+    {
+      "name": "Age_Life_Stage",
+      "raw_name": null,
+      "dtype": "string",
+      "role": "Engineered",
+      "description": "pd.cut(Age, [-1,15,29,49,64,120]) \u2014 5 life stages.",
+      "engineered": true,
+      "missing_pct": 0.0,
+      "definition": "pd.cut(Age, [-1,15,29,49,64,120]) \u2014 5 life stages.",
+      "source_notebook": "02_data_observation_v2.ipynb",
+      "values": [
+        {
+          "value": "30-49 (Mid-Career)",
+          "count": 41851
+        },
+        {
+          "value": "50-64 (Pre-Retire)",
+          "count": 30553
+        },
+        {
+          "value": "65+ (Seniors)",
+          "count": 14539
+        },
+        {
+          "value": "16-29 (Youth)",
+          "count": 9685
+        },
+        {
+          "value": "0-15 (Minors)",
+          "count": 11
+        }
+      ]
+    },
+    {
+      "name": "Age Groups",
+      "raw_name": null,
+      "dtype": "string",
+      "role": "Engineered",
+      "description": "pd.cut(Age, [0,7,15,17,25,35,45,55,69,120]) \u2014 9 cohorts; retirement fixed at 70.",
+      "engineered": true,
+      "missing_pct": 0.0,
+      "definition": "pd.cut(Age, [0,7,15,17,25,35,45,55,69,120]) \u2014 9 cohorts; retirement fixed at 70.",
+      "source_notebook": "03_cleaning_v2.ipynb",
+      "values": [
+        {
+          "value": "46-55: Middle-Aged Adults",
+          "count": 24142
+        },
+        {
+          "value": "56-69: Pre-Retirement Adults",
+          "count": 22377
+        },
+        {
+          "value": "36-45: Prime Adults",
+          "count": 22288
+        },
+        {
+          "value": "26-35: Mature Adults",
+          "count": 14290
+        },
+        {
+          "value": "70+: Retirees",
+          "count": 8491
+        },
+        {
+          "value": "18-25: Youth",
+          "count": 5016
+        },
+        {
+          "value": "16-17: Preadult",
+          "count": 24
+        },
+        {
+          "value": "8-15: Teenager",
+          "count": 11
+        }
+      ]
+    },
+    {
+      "name": "undiagnosed_htn_flag",
+      "raw_name": null,
+      "dtype": "integer",
+      "role": "Engineered",
+      "description": "Systolic Blood Pressure >= 140 and Hypertension == 0 (n=1,657).",
+      "engineered": true,
+      "missing_pct": 0.0,
+      "definition": "Systolic Blood Pressure >= 140 and Hypertension == 0 (n=1,657).",
+      "source_notebook": "03_cleaning_v2.ipynb",
+      "values": [
+        {
+          "value": 0,
+          "count": 94982
+        },
+        {
+          "value": 1,
+          "count": 1657
+        }
+      ]
+    },
+    {
+      "name": "early_retired_flag",
+      "raw_name": null,
+      "dtype": "integer",
+      "role": "Engineered",
+      "description": "Age < 55 and Employment Status == 'Retired' (n=12,611).",
+      "engineered": true,
+      "missing_pct": 0.0,
+      "definition": "Age < 55 and Employment Status == 'Retired' (n=12,611).",
+      "source_notebook": "03_cleaning_v2.ipynb",
+      "values": [
+        {
+          "value": 0,
+          "count": 84028
+        },
+        {
+          "value": 1,
+          "count": 12611
+        }
+      ]
+    }
+  ],
+  "caveats": [
+    "Annual Premium is a recovered formula of Annual Medical Cost (200 + 0.01*Deductible + tier_rate*Cost; 99.997% reproduced to the cent). Portfolio loss ratio (~5.18x) is arithmetic, not pricing inadequacy. Never make pricing-adequacy or combined-ratio claims from this data.",
+    "Is High Risk is exactly Risk Score >= 0.60 (100% deterministic). Both are leakage for modeling.",
+    "Alcohol Frequency: 30.08% missing in raw data, imputed to 'Non Alcoholic' (a category absent from recorded data). Field unusable for underwriting; Alcohol_Missing flag retained.",
+    "Chronic conditions co-occur at lift ~1.00 and smoking shows no morbidity effect \u2014 fields behave as if independently generated. Treat causal stories with care.",
+    "Cleaning deleted 3,361 rows (3.4%, corrupted minor/adult-attribute records) and recoded 4,604 (Employed->Retired at 70+). Deleted rows were lower-cost/lower-risk (deletion_bias_report.csv).",
+    "Employed share at age 70+ is 0% BY CONSTRUCTION (recode), not a finding.",
+    "Column names contain spaces and special characters \u2014 quote them in SQL, e.g. \"Annual Medical Cost\".",
+    "02_data_observation.md contains pre-cleaning numbers that failed the claim audit (32 WRONG). Authoritative figures: 04_eda.md and this bundle."
+  ]
+}

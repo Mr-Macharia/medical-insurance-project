@@ -5,8 +5,9 @@ import "./globals.css";
 import "@copilotkit/react-core/v2/styles.css";
 
 export const metadata: Metadata = {
-  title: "Agno + CopilotKit Starter",
-  description: "A starter demo connecting an Agno agent to CopilotKit.",
+  title: "Medical Insurance AI — Gichogu Macharia",
+  description:
+    "An audited 96,639-member health insurance portfolio with a live AI copilot: ask questions in plain English, slice the data yourself, score members with production models, and explore every audited chart.",
 };
 
 export default function RootLayout({

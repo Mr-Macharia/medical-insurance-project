@@ -1,218 +1,315 @@
 "use client";
 
-import {
-  useAgent,
-  useConfigureSuggestions,
-  useDefaultRenderTool,
-  useFrontendTool,
-  useRenderTool,
-  CopilotSidebar,
-  CopilotChatConfigurationProvider,
-  CopilotThreadsDrawer,
-} from "@copilotkit/react-core/v2";
-import React, { useEffect, useState } from "react";
-import { z } from "zod";
-import { DefaultToolComponent } from "@/components/default-tool-ui";
-import { WeatherCard } from "@/components/weather";
+import Link from "next/link";
+import { useEffect, useState } from "react";
 
-import styles from "./page.module.css";
+import { AppShell } from "@/components/app-shell";
+import { KpiCard } from "@/components/kpi-card";
+import { PlotlyChart } from "@/components/plotly-chart";
+import { fetchChart, type ChartSpec } from "@/lib/charts";
 
-// agno registers a single agent under the key "default" (see
-// src/app/api/copilotkit/[[...slug]]/route.ts), so the threads drawer + chat
-// config provider must address that same agent id.
-const AGENT_ID = "default";
+const SUGGESTIONS = [
+  { title: "What drives cost?", message: "What actually drives medical costs in this book?" },
+  { title: "The 5.18x mirage", message: "Why can't we trust the 5.18x portfolio loss ratio?" },
+  { title: "Who needs care first?", message: "Which members should we enroll in care management first, and why?" },
+  { title: "Score a member", message: "Score a 52-year-old current smoker with hypertension and diabetes, BMI 31." },
+];
 
-export default function CopilotKitPage() {
-  const [themeColor, setThemeColor] = useState("#6366f1");
+const FINDINGS = [
+  {
+    n: 1,
+    title: "Pricing is arithmetic",
+    body: "The premium in this data is a formula reconstructed from medical costs — it matches 99.997% of premiums to the cent. So the 5.18x “loss ratio” is baked into the arithmetic, not a pricing failure.",
+  },
+  {
+    n: 2,
+    title: "Demography is inert",
+    body: "Region, sex, income, education — each explains less than 1% of the differences in members' costs. And nothing about a member predicts which plan they buy.",
+  },
+  {
+    n: 3,
+    title: "Clinical burden rules",
+    body: "How many chronic conditions a member has explains cost better than anything else. A recent hospital stay makes a member 3x as likely to land among the year's costliest.",
+  },
+  {
+    n: 4,
+    title: "Money is concentrated",
+    body: "The costliest 10% of members account for a third of all spending. A care programme aimed at that small group touches a third of the money.",
+  },
+];
 
-  // 🪁 Frontend Actions: https://docs.copilotkit.ai/guides/frontend-actions
-  useFrontendTool({
-    name: "set_theme_color",
-    parameters: z.object({
-      theme_color: z
-        .string()
-        .describe("The theme color to set. Make sure to pick nice colors."),
-    }),
-    handler: async ({ theme_color }) => {
-      setThemeColor(theme_color);
-      return `Changing theme color to ${theme_color}`;
-    },
-  });
-
-  // 🪁 Suggestions: https://docs.copilotkit.ai/guides/suggestions
-  useConfigureSuggestions({
-    available: "always",
-    suggestions: [
-      {
-        title: "Generative UI",
-        message: "What's the weather in San Francisco?",
-      },
-      {
-        title: "Frontend Tools",
-        message: "Set the theme to green.",
-      },
-      {
-        title: "Default Tool Rendering",
-        message: "What's the latest price of Apple stock?",
-      },
-      {
-        title: "Writing Agent State",
-        message: "Add a proverb about AI.",
-      },
-    ],
-  });
-
-  return (
-    /*
-      One UNCONTROLLED CopilotChatConfigurationProvider (no `threadId` prop) owns
-      the active thread for the whole surface. The SDK <CopilotThreadsDrawer> drives it
-      directly — selecting a row sets the active thread, "+ New" resets to a
-      fresh thread — with no host thread-state. The proverbs/weather content
-      and the CopilotSidebar read the same active thread from the provider (the
-      content's `useAgent()` falls back to it). A *controlled* provider would
-      block "+ New" from resetting, so uncontrolled-inside-provider is required.
-      `.threadsLayout` (globals.css) pins the light theme vars the drawer +
-      sidebar inherit; the SDK drawer follows them by token inheritance.
-    */
-    <CopilotChatConfigurationProvider agentId={AGENT_ID}>
-      <div className={`${styles.layout} threadsLayout`}>
-        {/* SDK threads drawer (replaces the hand-rolled fork). License-gated: the locked view's Upgrade CTA opens the Intelligence docs by default. */}
-        <CopilotThreadsDrawer agentId={AGENT_ID} />
-        <div className={styles.mainPanel}>
-          <main
-            style={
-              {
-                "--copilot-kit-primary-color": themeColor,
-              } as React.CSSProperties
-            }
-          >
-            <YourMainContent themeColor={themeColor} />
-            <CopilotSidebar
-              defaultOpen={true}
-              // Adds an initial message to the chat
-              labels={{
-                modalHeaderTitle: "Popup Assistant",
-                welcomeMessageText:
-                  "👋 Hi, there! You're chatting with an Agno agent.",
-              }}
-            />
-            {/* CopilotSidebar self-docks; main content renders as a sibling. */}
-          </main>
-        </div>
-      </div>
-    </CopilotChatConfigurationProvider>
-  );
-}
-
-// State of the agent, make sure this aligns with your agent's state.
-type AgentState = {
-  proverbs: string[];
+type Kpis = {
+  members: number;
+  median_age: number;
+  annual_medical_cost: { median: number; p90_threshold: number };
+  portfolio_loss_ratio: number;
+  spend_concentration: { top_decile_pct: number; gini: number };
+  high_risk_share_pct: number;
 };
 
-function YourMainContent({ themeColor }: { themeColor: string }) {
-  // 🪁 Shared State: https://docs.copilotkit.ai/coagents/shared-state
-  // V2: useAgent returns the agent; read agent.state and write via agent.setState.
-  const { agent } = useAgent({ agentId: "default" });
-  const state = (agent.state as AgentState | undefined) ?? { proverbs: [] };
-  const setState = (next: AgentState) => agent.setState(next);
+export default function OverviewPage() {
+  const [kpis, setKpis] = useState<Kpis | null>(null);
+  const [drivers, setDrivers] = useState<ChartSpec | null>(null);
+  const [lorenz, setLorenz] = useState<ChartSpec | null>(null);
 
-  // Seed an initial proverb once (the V2 agent starts with empty state).
   useEffect(() => {
-    if ((agent.state as AgentState | undefined)?.proverbs === undefined) {
-      agent.setState({
-        proverbs: [
-          "CopilotKit may be new, but it's the best thing since sliced bread.",
-        ],
-      });
-    }
-  }, [agent]);
-
-  // 🪁 Frontend Actions: https://docs.copilotkit.ai/agno/frontend-tools
-  useFrontendTool({
-    name: "add_proverb",
-    parameters: z.object({
-      proverb: z
-        .string()
-        .describe("The proverb to add. Make it witty, short and concise."),
-    }),
-    handler: async ({ proverb }) => {
-      // Read agent.state at call time so rapid successive adds don't drop
-      // earlier proverbs via a stale closure over `state`.
-      agent.setState({
-        proverbs: [
-          ...((agent.state as AgentState | undefined)?.proverbs ?? []),
-          proverb,
-        ],
-      });
-      return `Added proverb: ${proverb}`;
-    },
-  });
-
-  //🪁 Generative UI: https://docs.copilotkit.ai/agno/generative-ui/backend-tools
-  useRenderTool(
-    {
-      name: "get_weather",
-      parameters: z.object({
-        location: z.string(),
-      }),
-      render: ({ parameters }) => (
-        <WeatherCard themeColor={themeColor} location={parameters.location} />
-      ),
-    },
-    [themeColor],
-  );
-
-  //🪁 Default Generative UI: https://docs.copilotkit.ai/agno/generative-ui/backend-tools
-  useDefaultRenderTool(
-    {
-      render: (props) => (
-        <DefaultToolComponent themeColor={themeColor} {...props} />
-      ),
-    },
-    [themeColor],
-  );
+    fetch("/meta/kpis.json")
+      .then((r) => r.json())
+      .then((d) => setKpis(d.kpis));
+    fetchChart("cost_drivers_eta2").then(setDrivers);
+    fetchChart("cost_concentration_lorenz").then(setLorenz);
+  }, []);
 
   return (
-    <div
-      style={{ backgroundColor: themeColor }}
-      className="h-screen flex justify-center items-center flex-col transition-colors duration-300"
-    >
-      <div className="bg-white/20 backdrop-blur-md p-8 rounded-2xl shadow-xl max-w-2xl w-full">
-        <h1 className="text-4xl font-bold text-white mb-2 text-center">
-          Proverbs
-        </h1>
-        <p className="text-gray-200 text-center italic mb-6">
-          This is a demonstrative page, but it could be anything you want! 🪁
-        </p>
-        <hr className="border-white/20 my-6" />
-        <div className="flex flex-col gap-3">
-          {state.proverbs?.map((proverb, index) => (
-            <div
-              key={index}
-              className="bg-white/15 p-4 rounded-xl text-white relative group hover:bg-white/20 transition-all"
-            >
-              <p className="pr-8">{proverb}</p>
-              <button
-                onClick={() =>
-                  setState({
-                    ...state,
-                    proverbs: state.proverbs?.filter((_, i) => i !== index),
-                  })
-                }
-                className="absolute right-3 top-3 opacity-0 group-hover:opacity-100 transition-opacity
-                  bg-red-500 hover:bg-red-600 text-white rounded-full h-6 w-6 flex items-center justify-center"
-              >
-                ✕
-              </button>
+    <AppShell page="overview" suggestions={SUGGESTIONS}>
+      <div className="mx-auto max-w-[1600px] px-6 sm:px-10 lg:px-12 py-8 space-y-8">
+        {/* Hero Section */}
+        <section className="relative overflow-hidden rounded-3xl border border-teal-600/30 bg-gradient-to-br from-teal-800 via-teal-900 to-slate-900 p-8 sm:p-10 text-white shadow-md">
+          <div className="absolute -right-16 -top-16 h-80 w-80 rounded-full bg-cyan-500/10 blur-3xl" />
+          <div className="relative z-10 max-w-4xl">
+            <div className="inline-flex items-center gap-2 rounded-full border border-teal-400/30 bg-teal-500/20 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-teal-200">
+              <span className="h-2 w-2 rounded-full bg-cyan-400" />
+              Data Science Interview Showcase
             </div>
-          ))}
-        </div>
-        {state.proverbs?.length === 0 && (
-          <p className="text-center text-white/80 italic my-8">
-            No proverbs yet. Ask the assistant to add some!
-          </p>
-        )}
+            <h1 className="mt-4 text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
+              A 96,639-member health insurance book,
+              <br />
+              explained by an AI that shows its work.
+            </h1>
+            <p className="mt-4 text-sm sm:text-base leading-relaxed text-teal-100/90">
+              Every answer is computed live from the audited data — never guessed. Ask
+              questions in plain English, slice the portfolio yourself, score members with
+              the production models, and explore the charts the analysis stands on.
+            </p>
+            <div className="mt-5 flex flex-wrap gap-2">
+              {[
+                "💬 Ask anything in plain English",
+                "📊 Slice explorer — filter & compare",
+                "🧮 Live member scoring",
+                "📈 11 audited charts",
+                "🤖 5 production models, explained",
+              ].map((f) => (
+                <span
+                  key={f}
+                  className="rounded-full border border-teal-400/30 bg-teal-500/15 px-3 py-1 text-[11px] font-semibold text-teal-100"
+                >
+                  {f}
+                </span>
+              ))}
+            </div>
+            <div className="mt-6 flex flex-wrap gap-3 text-xs font-semibold">
+              <Link
+                href="/chat"
+                className="rounded-xl bg-cyan-400 px-5 py-2.5 text-slate-950 shadow-sm transition hover:bg-cyan-300 font-bold"
+              >
+                💬 Open Data Chat Studio →
+              </Link>
+              <Link
+                href="/story"
+                className="rounded-xl bg-white px-5 py-2.5 text-teal-900 shadow-sm transition hover:bg-teal-50"
+              >
+                Start guided story
+              </Link>
+              <Link
+                href="/playground"
+                className="rounded-xl border border-white/30 bg-white/10 px-5 py-2.5 text-white backdrop-blur-sm transition hover:bg-white/20"
+              >
+                Score a member
+              </Link>
+              <Link
+                href="/dashboard"
+                className="rounded-xl border border-white/30 bg-white/10 px-5 py-2.5 text-white backdrop-blur-sm transition hover:bg-white/20"
+              >
+                Explore dashboard
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        {/* How to use this site */}
+        <section className="rounded-3xl border border-slate-200/90 bg-white p-6 sm:p-8 shadow-sm">
+          <h2 className="text-xs font-bold uppercase tracking-wider text-slate-500">
+            How to use this site
+          </h2>
+          <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              {
+                step: "1",
+                title: "Read the story",
+                body: "Four short chapters walk through what the audit found — no statistics background needed.",
+                href: "/story",
+                cta: "Open the story",
+              },
+              {
+                step: "2",
+                title: "Explore the numbers",
+                body: "The dashboard's slice explorer lets you filter, compare against the whole book, and download any cut.",
+                href: "/dashboard",
+                cta: "Open the dashboard",
+              },
+              {
+                step: "3",
+                title: "Score a member",
+                body: "Describe a hypothetical member and the production models score them live, with the guardrails explained.",
+                href: "/playground",
+                cta: "Open the playground",
+              },
+              {
+                step: "4",
+                title: "Ask the copilot",
+                body: "Click the chat bubble on any page — it queries the real data, draws charts, and cites the audit.",
+                href: "/chat",
+                cta: "Open chat",
+              },
+            ].map((s) => (
+              <Link
+                key={s.step}
+                href={s.href}
+                className="group flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-slate-50/60 p-4 transition-all duration-150 hover:-translate-y-0.5 hover:border-teal-400/70 hover:bg-white hover:shadow-sm"
+              >
+                <div>
+                  <div className="flex items-center gap-2">
+                    <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-teal-700 text-[11px] font-bold text-white">
+                      {s.step}
+                    </span>
+                    <h3 className="text-sm font-bold text-slate-900 group-hover:text-teal-800 transition-colors">
+                      {s.title}
+                    </h3>
+                  </div>
+                  <p className="mt-2 text-xs leading-relaxed text-slate-600">{s.body}</p>
+                </div>
+                <span className="mt-3 text-[11px] font-semibold text-teal-700 group-hover:underline">
+                  {s.cta} →
+                </span>
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        {/* KPI Grid */}
+        <section>
+          <div className="mb-3 flex items-center justify-between">
+            <h2 className="text-xs font-bold uppercase tracking-wider text-slate-500">
+              The Portfolio at a Glance
+            </h2>
+            <span className="text-xs text-slate-400 font-medium">96,639 audited members</span>
+          </div>
+          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+            <KpiCard
+              label="Members"
+              value={kpis ? kpis.members.toLocaleString() : "96,639"}
+              sub="one row = one person's year"
+            />
+            <KpiCard
+              label="Typical annual cost"
+              value={kpis ? `$${kpis.annual_medical_cost.median.toLocaleString()}` : "$2,103"}
+              sub={`half cost less; 9 in 10 cost under $${kpis ? kpis.annual_medical_cost.p90_threshold.toLocaleString() : "6,270"}`}
+            />
+            <KpiCard
+              label="Costliest 10% of members"
+              value={`${kpis?.spend_concentration.top_decile_pct ?? 33.53}%`}
+              sub="of all spending — top 20% = half"
+            />
+            <KpiCard
+              label="Cost inequality (Gini)"
+              value={String(kpis?.spend_concentration.gini ?? 0.4538)}
+              sub="0 would mean everyone costs the same"
+            />
+            <KpiCard
+              label="High-risk share"
+              value={`${kpis?.high_risk_share_pct ?? 37.99}%`}
+              sub="flagged by simple clinical rules"
+            />
+            <KpiCard
+              label="Loss ratio"
+              value={`${kpis?.portfolio_loss_ratio ?? 5.183}x`}
+              sub="built into the premium formula — see the caveat"
+              caution
+            />
+          </div>
+        </section>
+
+        {/* Hero Charts Grid */}
+        <section className="grid gap-6 lg:grid-cols-2">
+          <div className="flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-5 sm:p-6 shadow-sm">
+            <div className="mb-3">
+              <h3 className="text-base font-bold text-slate-900">What actually drives cost</h3>
+              <p className="text-xs text-slate-500">How much of the cost differences each factor explains</p>
+            </div>
+            {drivers ? (
+              <PlotlyChart spec={drivers} height={360} />
+            ) : (
+              <div className="flex h-[360px] items-center justify-center text-xs text-slate-400 animate-pulse">
+                Loading drivers chart…
+              </div>
+            )}
+            <p className="mt-3 border-t border-slate-100 pt-3 text-xs text-slate-500">
+              Chronic conditions dominate (about 9% of all cost differences); demographics each explain less than 1%.
+            </p>
+          </div>
+
+          <div className="flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-5 sm:p-6 shadow-sm">
+            <div className="mb-3">
+              <h3 className="text-base font-bold text-slate-900">How concentrated the money is</h3>
+              <p className="text-xs text-slate-500">Members lined up cheapest to costliest — watch the spend pile up</p>
+            </div>
+            {lorenz ? (
+              <PlotlyChart spec={lorenz} height={360} />
+            ) : (
+              <div className="flex h-[360px] items-center justify-center text-xs text-slate-400 animate-pulse">
+                Loading concentration chart…
+              </div>
+            )}
+            <p className="mt-3 border-t border-slate-100 pt-3 text-xs text-slate-500">
+              The costliest 10% of members account for a third of all spending.
+            </p>
+          </div>
+        </section>
+
+        {/* Four Findings */}
+        <section>
+          <div className="mb-4 flex items-baseline justify-between">
+            <div>
+              <h2 className="text-lg font-bold text-slate-900">
+                Findings
+              </h2>
+              <p className="text-xs text-slate-500">Every claim cross-checked against the 116-claim statistical audit</p>
+            </div>
+            <Link href="/story" className="text-xs font-semibold text-teal-700 hover:text-teal-800 hover:underline">
+              Read the full story →
+            </Link>
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {FINDINGS.map((f) => (
+              <Link
+                key={f.n}
+                href={`/story#chapter-${f.n}`}
+                className="group flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-teal-400/80 hover:shadow-md"
+              >
+                <div>
+                  <div className="flex items-center gap-2.5">
+                    <span className="flex h-7 w-7 items-center justify-center rounded-xl bg-gradient-to-br from-teal-600 to-cyan-700 text-xs font-bold text-white shadow-xs">
+                      {f.n}
+                    </span>
+                    <h3 className="text-sm font-bold text-slate-900 group-hover:text-teal-800 transition-colors">
+                      {f.title}
+                    </h3>
+                  </div>
+                  <p className="mt-3 text-xs leading-relaxed text-slate-600">{f.body}</p>
+                </div>
+                <div className="mt-4 pt-2 border-t border-slate-100 text-[11px] font-semibold text-teal-700 group-hover:underline">
+                  Explore chapter {f.n} →
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        <footer className="pb-6 pt-4 text-center text-xs text-slate-400">
+          Built by Gichogu Macharia · Next.js + CopilotKit + Agno · 96,639-member synthetic medical insurance portfolio
+        </footer>
       </div>
-    </div>
+    </AppShell>
   );
 }

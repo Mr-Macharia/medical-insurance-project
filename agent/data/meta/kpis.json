@@ -1,0 +1,122 @@
+{
+  "generated_utc": "2026-08-19T09:55:41.020928+00:00",
+  "kpis": {
+    "members": 96639,
+    "median_age": 48.0,
+    "annual_medical_cost": {
+      "mean": 3033.33,
+      "median": 2102.51,
+      "max": 65724.9,
+      "p90_threshold": 6270.16
+    },
+    "annual_premium": {
+      "mean": 585.24,
+      "median": 466.15
+    },
+    "portfolio_loss_ratio": 5.183,
+    "loss_ratio_formula_caveat": "Premium = 200 + 0.01*Deductible + tier_rate*Cost (99.997% reproduced). Loss ratio is arithmetic, not pricing inadequacy.",
+    "tier_rates": {
+      "Bronze": 0.096,
+      "Silver": 0.12,
+      "Gold": 0.144,
+      "Platinum": 0.174
+    },
+    "spend_concentration": {
+      "top_decile_pct": 33.53,
+      "top_2_deciles_pct": 50.53,
+      "gini": 0.4538
+    },
+    "high_risk_share_pct": 37.99,
+    "zero_claims_share_pct": 37.61,
+    "claims": {
+      "frequency_mean": 1.626,
+      "avg_severity_claimants": 1060.38
+    },
+    "morbidity_prevalence": {
+      "Hypertension": {
+        "prevalence_pct": 20.43,
+        "lives": 19742
+      },
+      "Mental Health Condition": {
+        "prevalence_pct": 13.1,
+        "lives": 12658
+      },
+      "Arthritis": {
+        "prevalence_pct": 10.88,
+        "lives": 10517
+      },
+      "Diabetes": {
+        "prevalence_pct": 8.63,
+        "lives": 8341
+      },
+      "Asthma": {
+        "prevalence_pct": 5.91,
+        "lives": 5708
+      },
+      "Cardiovascular Disease": {
+        "prevalence_pct": 5.16,
+        "lives": 4988
+      },
+      "COPD": {
+        "prevalence_pct": 3.6,
+        "lives": 3480
+      },
+      "Cancer History": {
+        "prevalence_pct": 2.17,
+        "lives": 2095
+      },
+      "Liver Disease": {
+        "prevalence_pct": 1.49,
+        "lives": 1439
+      },
+      "Kidney Disease": {
+        "prevalence_pct": 1.47,
+        "lives": 1416
+      }
+    },
+    "care_management_cohorts": {
+      "undiagnosed_diabetics": {
+        "n": 273
+      },
+      "undiagnosed_hypertension": {
+        "n": 1657
+      },
+      "prior_hospitalization": {
+        "n": 8666,
+        "spend_share_pct": 14.91
+      },
+      "current_smokers": {
+        "n": 11677,
+        "spend_share_pct": 17.27
+      }
+    },
+    "affordability": {
+      "median_income_by_quintile": {
+        "Q1": 13000.0,
+        "Q2": 23800.0,
+        "Q3": 36300.0,
+        "Q4": 55200.0,
+        "Q5": 101200.0
+      },
+      "premium_burden_pct_by_quintile": {
+        "Q1": 3.96,
+        "Q2": 1.99,
+        "Q3": 1.29,
+        "Q4": 0.84,
+        "Q5": 0.45
+      }
+    },
+    "tier_mix_pct": {
+      "Silver": 40.19,
+      "Bronze": 29.92,
+      "Gold": 19.87,
+      "Platinum": 10.02
+    },
+    "median_loss_ratio_by_tier": {
+      "Bronze": 5.072,
+      "Gold": 4.089,
+      "Platinum": 3.627,
+      "Silver": 4.534
+    }
+  }
+}

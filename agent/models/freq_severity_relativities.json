@@ -1,0 +1,25 @@
+{
+  "frequency_relativities": {
+    "Chronic Conditions Count": 1.7931,
+    "HbA1c Level": 1.0041,
+    "Days Hospitalized in Last 3 Years": 1.0038,
+    "Systolic Blood Pressure": 1.0005,
+    "BMI": 1.0003,
+    "Age": 0.9992,
+    "smoker=Former": 0.9797,
+    "smoker=Never": 0.9753,
+    "Hospitalizations in Last 3 Years": 0.9736
+  },
+  "severity_relativities": {
+    "Days Hospitalized in Last 3 Years": 1.1074,
+    "Hospitalizations in Last 3 Years": 1.0898,
+    "Chronic Conditions Count": 1.0253,
+    "BMI": 1.0105,
+    "Age": 1.0066,
+    "HbA1c Level": 1.0025,
+    "Systolic Blood Pressure": 0.9997,
+    "smoker=Former": 0.7629,
+    "smoker=Never": 0.6485
+  },
+  "note": "Poisson frequency GLM x Gamma severity GLM, renewal-legal fields, log link. Multiply for pure-premium relativity."
+}
