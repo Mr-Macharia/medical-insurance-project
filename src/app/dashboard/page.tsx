@@ -57,16 +57,17 @@ export default function DashboardPage() {
       <div className="mx-auto max-w-[1600px] px-6 sm:px-10 lg:px-12 py-8 space-y-8">
         <header>
           <div className="inline-flex items-center gap-1.5 rounded-full bg-teal-50 px-3 py-1 text-xs font-bold uppercase tracking-wider text-teal-700">
-            Interactive Exploration
+            Ask your own question
           </div>
           <h1 className="mt-3 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
-            Explore the Portfolio Yourself
+            Slice the book yourself
           </h1>
           <p className="mt-2 max-w-4xl text-sm sm:text-base leading-relaxed text-slate-600">
-            Everything on this page comes from the real numbers behind this project — all
-            96,639 members. The explorer below lets you filter, compare, and download any
-            cut of the data yourself. Underneath sit the 11 audited charts the whole
-            story is built on — and the copilot can narrate any of them in chat.
+            Story gave you four findings from the whole book. Here you test your own slices:
+            filter by any combination — smoker, region, tier, age, employment. Python
+            recomputes from the same 96,639 rows live via DuckDB (not AI guesses). Switch
+            bar / horizontal / pie / line, compare any group against the whole book as
+            % shares, download the slice as CSV. Recent views persist in your browser.
           </p>
         </header>
 
@@ -75,13 +76,13 @@ export default function DashboardPage() {
         <section className="space-y-3">
           <div>
             <h2 className="text-lg font-bold text-slate-900">
-              Slice Explorer — ask your own questions
+              Slice Explorer — live from the data
             </h2>
             <p className="text-xs leading-relaxed text-slate-500">
-              Filter by any combination of traits, switch chart styles, and compare any
-              group against the whole book. Every change is recomputed live from the
-              data by Python — no AI guesses here. Your recent views are remembered,
-              even if you reload the page.
+              Question → evidence → answer, on your terms. Every filter change is a
+              DuckDB query over the same 96,639 rows and same column contract the
+              analysis used (pagegen-verified docs). Additive metrics compare as % shares
+              vs the whole book; Gradio 6 queue is SSE, proxied same-origin via /gradio.
             </p>
           </div>
           <iframe
@@ -91,15 +92,16 @@ export default function DashboardPage() {
           />
         </section>
 
-        {/* Charts Grid — whole-book audited figures */}
+        {/* Charts Grid — whole-book generated figures */}
         <section className="space-y-4">
           <div>
             <h2 className="text-lg font-bold text-slate-900">
-              The 11 Audited Figures
+              The 11 figures — generated, not drawn
             </h2>
             <p className="text-xs leading-relaxed text-slate-500">
-              Every chart below was produced by the analysis pipeline and cross-checked
-              in the statistical audit — these are the numbers the whole story is built on.
+              Each chart is a notebook output (Plotly bdata via plotly.js v3) — generated
+              from the executed notebook and machine-verified (pagegen). They are the
+              source of truth the story narrates; the copilot can narrate any of them.
             </p>
           </div>
           <div className="grid gap-6 lg:grid-cols-2">
@@ -110,7 +112,7 @@ export default function DashboardPage() {
         </section>
 
         <footer className="pb-6 pt-4 text-center text-xs text-slate-400">
-          11 audited figures from the analysis pipeline · ask the copilot for any custom cut in chat
+          11 generated figures · ask the copilot for any custom cut in chat
         </footer>
       </div>
     </AppShell>

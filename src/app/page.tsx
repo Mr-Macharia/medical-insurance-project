@@ -10,7 +10,7 @@ import { fetchChart, type ChartSpec } from "@/lib/charts";
 
 const SUGGESTIONS = [
   { title: "What drives cost?", message: "What actually drives medical costs in this book?" },
-  { title: "The 5.18x mirage", message: "Why can't we trust the 5.18x portfolio loss ratio?" },
+  { title: "The loss-ratio mirage", message: "Why is loss-ratio analysis circular in this data?" },
   { title: "Who needs care first?", message: "Which members should we enroll in care management first, and why?" },
   { title: "Score a member", message: "Score a 52-year-old current smoker with hypertension and diabetes, BMI 31." },
 ];
@@ -19,7 +19,7 @@ const FINDINGS = [
   {
     n: 1,
     title: "Pricing is arithmetic",
-    body: "The premium in this data is a formula reconstructed from medical costs — it matches 99.997% of premiums to the cent. So the 5.18x “loss ratio” is baked into the arithmetic, not a pricing failure.",
+    body: "The premium in this data is a formula reconstructed from medical costs — it matches 99.997% of premiums to the cent. The premium is derived from cost, so loss-ratio analysis here is circular, not a pricing verdict.",
   },
   {
     n: 2,
@@ -29,7 +29,7 @@ const FINDINGS = [
   {
     n: 3,
     title: "Clinical burden rules",
-    body: "How many chronic conditions a member has explains cost better than anything else. A recent hospital stay makes a member 3x as likely to land among the year's costliest.",
+    body: "How many chronic conditions a member has explains cost better than anything else — more than smoking, more than age. Utilisation history adds the rest of the signal.",
   },
   {
     n: 4,
@@ -223,7 +223,7 @@ export default function OverviewPage() {
             <KpiCard
               label="Loss ratio"
               value={`${kpis?.portfolio_loss_ratio ?? 5.183}x`}
-              sub="built into the premium formula — see the caveat"
+              sub="circular by construction — the premium is a formula of cost"
               caution
             />
           </div>
@@ -273,7 +273,7 @@ export default function OverviewPage() {
               <h2 className="text-lg font-bold text-slate-900">
                 Findings
               </h2>
-              <p className="text-xs text-slate-500">Every claim cross-checked against the 116-claim statistical audit</p>
+              <p className="text-xs text-slate-500">Every number generated from the executed notebook and machine-verified</p>
             </div>
             <Link href="/story" className="text-xs font-semibold text-teal-700 hover:text-teal-800 hover:underline">
               Read the full story →

@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-08-19T09:55:40.945219+00:00",
+  "generated_utc": "2026-08-20T05:04:05.304657+00:00",
   "dataset": {
     "canonical_csv": "data/processed/medical_insurance_clean.csv",
     "parquet": "exports/data/medical_insurance_clean.parquet",
@@ -1722,39 +1722,6 @@
       ]
     },
     {
-      "name": "Age_Life_Stage",
-      "raw_name": null,
-      "dtype": "string",
-      "role": "Engineered",
-      "description": "pd.cut(Age, [-1,15,29,49,64,120]) \u2014 5 life stages.",
-      "engineered": true,
-      "missing_pct": 0.0,
-      "definition": "pd.cut(Age, [-1,15,29,49,64,120]) \u2014 5 life stages.",
-      "source_notebook": "02_data_observation_v2.ipynb",
-      "values": [
-        {
-          "value": "30-49 (Mid-Career)",
-          "count": 41851
-        },
-        {
-          "value": "50-64 (Pre-Retire)",
-          "count": 30553
-        },
-        {
-          "value": "65+ (Seniors)",
-          "count": 14539
-        },
-        {
-          "value": "16-29 (Youth)",
-          "count": 9685
-        },
-        {
-          "value": "0-15 (Minors)",
-          "count": 11
-        }
-      ]
-    },
-    {
       "name": "Age Groups",
       "raw_name": null,
       "dtype": "string",
@@ -1795,6 +1762,39 @@
         },
         {
           "value": "8-15: Teenager",
+          "count": 11
+        }
+      ]
+    },
+    {
+      "name": "Age_Life_Stage",
+      "raw_name": null,
+      "dtype": "string",
+      "role": "Engineered",
+      "description": "pd.cut(Age, [-1,15,29,49,64,120]) \u2014 5 life stages.",
+      "engineered": true,
+      "missing_pct": 0.0,
+      "definition": "pd.cut(Age, [-1,15,29,49,64,120]) \u2014 5 life stages.",
+      "source_notebook": "02_data_observation_v2.ipynb",
+      "values": [
+        {
+          "value": "30-49 (Mid-Career)",
+          "count": 41851
+        },
+        {
+          "value": "50-64 (Pre-Retire)",
+          "count": 30553
+        },
+        {
+          "value": "65+ (Seniors)",
+          "count": 14539
+        },
+        {
+          "value": "16-29 (Youth)",
+          "count": 9685
+        },
+        {
+          "value": "0-15 (Minors)",
           "count": 11
         }
       ]
@@ -1850,6 +1850,6 @@
     "Cleaning deleted 3,361 rows (3.4%, corrupted minor/adult-attribute records) and recoded 4,604 (Employed->Retired at 70+). Deleted rows were lower-cost/lower-risk (deletion_bias_report.csv).",
     "Employed share at age 70+ is 0% BY CONSTRUCTION (recode), not a finding.",
     "Column names contain spaces and special characters \u2014 quote them in SQL, e.g. \"Annual Medical Cost\".",
-    "02_data_observation.md contains pre-cleaning numbers that failed the claim audit (32 WRONG). Authoritative figures: 04_eda.md and this bundle."
+    "The report corpus (01-06) is generated from the executed notebook and machine-verified (pagegen/verify.py) - quote from it directly. Legacy hand-authored reports with similar names are superseded."
   ]
 }

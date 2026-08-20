@@ -91,9 +91,9 @@ export const MODEL_PLAIN: Record<string, ModelPlainEnglish> = {
       "Renewal-legal: it only reads facts known before the year starts, so it's safe for what-if questions at renewal time.",
     metricsExplained: [
       {
-        label: "Aimed at 90%, hit 89.6%",
+        label: "Aimed at 90%, hit 89.5%",
         explanation:
-          "It was built so about 90% of members should come in under its bad-year estimate. In testing, 89.6% did — almost exactly on target, which means its “bad year” really is a once-in-a-decade year.",
+          "It was built so about 90% of members should come in under its bad-year estimate. In testing, 89.5% did — almost exactly on target, which means its “bad year” really is a once-in-a-decade year.",
       },
     ],
     askPrompt:
@@ -111,14 +111,14 @@ export const MODEL_PLAIN: Record<string, ModelPlainEnglish> = {
       "Renewal-legal: every input is known before the policy year starts, so it can be run honestly when a policy comes up for renewal.",
     metricsExplained: [
       {
-        label: "Explains ~17% of cost differences — stably",
+        label: "Explains ~16.5% of cost differences — stably",
         explanation:
-          "Tested five different ways (cross-validation), it keeps landing on ~16.6% every time. The result is stable, not one lucky data split.",
+          "Tested five different ways (cross-validation), it keeps landing on ~16.5% every time. The result is stable, not one lucky data split.",
       },
       {
-        label: "Barely better on data it has seen",
+        label: "Monotonic by construction",
         explanation:
-          "It scores 19.8% on training data versus 16.7% on unseen data — a small gap that says it's learning real patterns, not memorizing members.",
+          "More hospitalisations or more conditions can only nudge its estimate up, never down. That defensible shape costs almost nothing: 16.54% versus 16.66% unconstrained.",
       },
     ],
     askPrompt:
@@ -129,7 +129,7 @@ export const MODEL_PLAIN: Record<string, ModelPlainEnglish> = {
     whatItDoes:
       "Ranks members by their chance of a top-10% cost year using only pre-year facts, with the same honest, calibrated probabilities as its recorded-year sibling.",
     whenToUse:
-      "Choosing care-management candidates at renewal when capacity is fixed: “we can enrol 10% of the book — who should they be?” At 10% capacity, the audited operating point flags everyone scoring 0.232 or higher.",
+      "Choosing care-management candidates at renewal when capacity is fixed: “we can enrol 10% of the book — who should they be?” At 10% capacity, the audited operating point flags everyone scoring 0.235 or higher.",
     whenNotToUse:
       "Not for pricing, refusing cover, or disadvantaging any member — care-management targeting only.",
     renewalMeaning:
@@ -142,6 +142,6 @@ export const MODEL_PLAIN: Record<string, ModelPlainEnglish> = {
       },
     ],
     askPrompt:
-      "Tell me about the riskB_renewal_calibrated model — how does it compare to riskB_calibrated, what is the 0.232 operating threshold, and when should it be used?",
+      "Tell me about the riskB_renewal_calibrated model — how does it compare to riskB_calibrated, what is the 0.235 operating threshold, and when should it be used?",
   },
 };

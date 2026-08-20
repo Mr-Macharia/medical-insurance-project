@@ -1,8 +1,11 @@
 {
   "model_name": "riskB_renewal_calibrated",
-  "created_utc": "2026-08-19T07:22:16.761178+00:00",
-  "task": "classification (calibrated)",
-  "target": "cost > 90th percentile",
+  "created_utc": "2026-08-20T04:14:10+00:00",
+  "sklearn_version": "1.9.0",
+  "pandas_version": "3.0.5",
+  "random_state": 42,
+  "task": "classification (calibrated probabilities)",
+  "target": "Annual Medical Cost above the 90th percentile",
   "n_train": 72479,
   "n_test": 24160,
   "features": [
@@ -47,15 +50,18 @@
     "undiagnosed_htn_flag",
     "early_retired_flag"
   ],
-  "excluded_same_period": [
-    "Claims Count",
-    "Visits in Last Year",
-    "Imaging Procedures Count",
-    "Surgical Procedures Count",
-    "Physiotherapy Procedures Count",
-    "Consultation Procedures Count",
-    "Lab Procedures Count",
-    "Had Major Procedure"
+  "engineered_inside_pipeline": [
+    "eng_metabolic_syndrome_score",
+    "eng_bp_stage",
+    "eng_undiagnosed_dyslipidemia",
+    "eng_comorbidity_load",
+    "eng_meds_per_condition",
+    "eng_days_per_admission",
+    "eng_chronic_x_age",
+    "eng_bmi_x_smoker",
+    "eng_deductible_to_income",
+    "eng_oop_exposure",
+    "eng_dependents_per_head"
   ],
   "excluded_leaky": [
     "Annual Premium",
@@ -66,15 +72,28 @@
     "Risk Score",
     "Is High Risk"
   ],
+  "excluded_same_period": [
+    "Claims Count",
+    "Visits in Last Year",
+    "Imaging Procedures Count",
+    "Surgical Procedures Count",
+    "Physiotherapy Procedures Count",
+    "Consultation Procedures Count",
+    "Lab Procedures Count",
+    "Had Major Procedure"
+  ],
   "metrics": {
-    "roc_auc": 0.758045198106674,
-    "brier": 0.0825670786067568,
-    "cv_auc_mean": 0.7575555190888305
+    "roc_auc": 0.7591940184714612,
+    "brier": 0.08249850838880886,
+    "brier_baseline": 0.09072911840472686,
+    "cv_auc_mean": 0.7573474068663693,
+    "precision_at_capacity": 0.308730493462674,
+    "recall_at_capacity": 0.3002461033634126
   },
-  "intended_use": "Ranking members for care-management enrolment at fixed capacity.",
-  "not_for": "Pricing, refusing cover, loading a premium, or disadvantaging a member.",
-  "operating_threshold": 0.23202830944615527,
+  "intended_use": "Ranking members for care-management enrolment at a fixed capacity.",
+  "not_for": "Pricing, refusing cover, loading a premium, or any decision that disadvantages a member.",
+  "operating_threshold": 0.23516710430508722,
   "threshold_scale": "calibrated probability",
-  "threshold_derived_on": "20% validation split of TRAIN, stratified",
+  "threshold_derived_on": "20% stratified validation split of the training members",
   "capacity_pct": 0.1
 }

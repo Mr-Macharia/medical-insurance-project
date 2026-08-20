@@ -41,7 +41,7 @@ const PAGE_HINTS: Record<string, string> = {
   overview: "KPI summary, two headline charts, and the four findings with links",
   story: "four-chapter plain-language narrative with charts; anchors #chapter-1..4",
   dashboard: "embedded slice explorer (self-serve filters) plus all 11 curated charts",
-  report: "the full audited business brief (markdown report)",
+  report: "the full business brief (generated, machine-verified markdown report)",
   playground: "member scoring form plus five clickable model-explainer cards",
   chat: "the main chat workspace",
 };

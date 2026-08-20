@@ -49,14 +49,33 @@ container (see Deployment); localhost dev unchanged.
   to narrate this slice" fires a prompt into the shared thread and routes to
   `/chat`). A Next.js proxy route was built and removed — re-add only if a page
   needs direct deterministic filtering.
-- `agent/data/` — parquet + `meta/{schema,kpis,models}.json` + `charts/` (11 specs) + `reports/` (4 md).
-  Mirrored for the UI under `public/{charts,meta,figures}` + `public/reports/04_eda_business.md`.
+- `agent/data/` — parquet + `meta/{schema,kpis,models}.json` + `charts/` (11 specs) + `reports/` (6 md).
+  Mirrored for the UI under `public/{charts,meta,figures}` + `public/reports/` (all 6 md,
+  so the brief's relative cross-links resolve).
 - `agent/models/` — 5 model pipelines + JSON sidecars.
+
+## Reports provenance (pagegen)
+
+The 6 report docs are **generated, not hand-authored**: the source project builds
+`notebook.ipynb` from `notebook_src/`, executes it, then `pagegen/` (extract.py →
+facts.json → build_pages.py → verify.py) interpolates every number from a notebook
+output and machine-verifies each page. Corpus: `01_data_dictionary.md`,
+`02_observation.md`, `03_cleaning.md`, `04_exploration.md`,
+`04b_business_findings.md`, `06_modelling.md` (excluded on purpose:
+`05_dashboard.md`/`index.md` = notebook meta, `interview_prep.md` = private).
+`04_exploration.md` + `04b_business_findings.md` are authoritative;
+`02_observation.md` describes the raw 100k file (pre-cleaning). Docs use
+`assets/…` image paths — the report page rewrites them to `/figures/`.
+Sync from `docs/` of the source project; never hand-edit numbers in them.
 
 ## Hard-won conventions — do not regress
 
 - **Models load with `joblib.load`, NEVER `pickle.load`** (files are zlib-compressed
   joblib dumps; magic bytes `78 5E`). Exact pins: `scikit-learn==1.9.0`, `pandas==3.0.5`.
+  The renewal pipelines also require the top-level **`agent/model_features.py`**
+  module at unpickle time (their FunctionTransformer pickles by reference to it) —
+  without it `joblib.load` raises `ModuleNotFoundError: model_features`. Keep it
+  byte-identical to the source project's `scripts/model_features.py`.
 - **Chart specs use Plotly binary `bdata` encoding** (plotly.py 6.9). Render only with
   `plotly.js-dist-min@3` via `react-plotly.js/factory`, dynamic import, `ssr: false`,
   always through `PlotlyChart` (sanitizer + error boundary).
@@ -64,8 +83,10 @@ container (see Deployment); localhost dev unchanged.
   Members view = 96,639 rows, one row per member.
 - Agent id is **`"default"`** everywhere (runtime route, `useAgent`, UI).
 - Theme: teal `#0e7490` family via CSS vars in `globals.css` — no hard-coded hex in pages.
-- Loss ratio (5.18) is arithmetic by construction (premium formula reproduces 99.997%) —
-  any agent/prompt/UI text must preserve that caveat.
+- Loss ratio (5.18) is circular by construction (premium is a formula of cost,
+  reproducing 99.997%) — any agent/prompt/UI text must preserve that caveat.
+- riskB_renewal_calibrated operating threshold is **0.235** (calibrated
+  probability, 10% capacity) — from the registry, not hardcoded.
 
 ## Deployment (Railway, single container)
 

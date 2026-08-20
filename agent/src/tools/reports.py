@@ -1,15 +1,24 @@
-"""Report toolkit: retrieval over the 4 audited analysis documents.
+"""Report toolkit: retrieval over the 6 generated analysis documents.
 
-Deliberately infra-free: the corpus is four markdown files, so sections are
+Deliberately infra-free: the corpus is six markdown files, so sections are
 indexed by heading and ranked with token-overlap scoring (title-weighted).
 No embeddings, no vector DB — nothing else to deploy or debug.
 
+The corpus is generated from the executed analysis notebook by the source
+project's pagegen pipeline (extract.py -> facts.json -> build_pages.py) and
+machine-verified (verify.py): every number on every page is interpolated
+from a notebook output, never typed by hand.
+
 Documents:
-  01_data_dictionary.md   column definitions, roles, stakeholder map
-  02_data_observation.md  raw-data forensic audit (NOTE: contains stale
-                          pre-cleaning numbers; 04_eda.md is authoritative)
-  04_eda.md               the audited EDA — authoritative numbers
-  04_eda_business.md      the decision brief (questions A-J, 10 decisions)
+  01_data_dictionary.md     column definitions, roles, stakeholder map
+  02_observation.md         raw-data forensic audit (pre-cleaning: describes
+                            the raw 100k file — for cleaned-portfolio figures
+                            use 04_exploration.md)
+  03_cleaning.md            cleaning decisions & audit trail (100,000 -> 96,639)
+  04_exploration.md         the technical EDA — authoritative numbers
+  04b_business_findings.md  the decision brief (questions A-J, addressed to functions)
+  06_modelling.md           the model report (renewal trio, metrics, fairness,
+                            monotonicity, SHAP, cross-subsidy)
 """
 import json
 import re
@@ -24,9 +33,11 @@ REPORTS_DIR = DATA_DIR / "reports"
 
 _DOC_ORDER = [
     "01_data_dictionary.md",
-    "02_data_observation.md",
-    "04_eda.md",
-    "04_eda_business.md",
+    "02_observation.md",
+    "03_cleaning.md",
+    "04_exploration.md",
+    "04b_business_findings.md",
+    "06_modelling.md",
 ]
 
 _WORD_RE = re.compile(r"[a-z0-9]+")
@@ -85,7 +96,7 @@ class ReportTools(Toolkit):
         )
 
     def list_report_sections(self) -> str:
-        """List the table of contents of the 4 analysis reports.
+        """List the table of contents of the 6 generated analysis reports.
 
         Returns:
             JSON: doc -> [section titles]. Use to orient before reading.

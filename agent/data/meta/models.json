@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-08-19T09:55:41.025107+00:00",
+  "generated_utc": "2026-08-20T05:04:05.472284+00:00",
   "version_pins": {
     "scikit_learn": "1.9.0",
     "pandas": "3.0.5",
@@ -183,8 +183,11 @@
     },
     {
       "model_name": "costQ_p90",
-      "created_utc": "2026-08-19T07:22:16.747687+00:00",
-      "task": "quantile regression (p90 bad-year cost)",
+      "created_utc": "2026-08-20T04:14:10+00:00",
+      "sklearn_version": "1.9.0",
+      "pandas_version": "3.0.5",
+      "random_state": 42,
+      "task": "quantile regression (90th percentile bad-year cost)",
       "target": "Annual Medical Cost",
       "n_train": 72479,
       "n_test": 24160,
@@ -230,15 +233,18 @@
         "undiagnosed_htn_flag",
         "early_retired_flag"
       ],
-      "excluded_same_period": [
-        "Claims Count",
-        "Visits in Last Year",
-        "Imaging Procedures Count",
-        "Surgical Procedures Count",
-        "Physiotherapy Procedures Count",
-        "Consultation Procedures Count",
-        "Lab Procedures Count",
-        "Had Major Procedure"
+      "engineered_inside_pipeline": [
+        "eng_metabolic_syndrome_score",
+        "eng_bp_stage",
+        "eng_undiagnosed_dyslipidemia",
+        "eng_comorbidity_load",
+        "eng_meds_per_condition",
+        "eng_days_per_admission",
+        "eng_chronic_x_age",
+        "eng_bmi_x_smoker",
+        "eng_deductible_to_income",
+        "eng_oop_exposure",
+        "eng_dependents_per_head"
       ],
       "excluded_leaky": [
         "Annual Premium",
@@ -249,21 +255,32 @@
         "Risk Score",
         "Is High Risk"
       ],
+      "excluded_same_period": [
+        "Claims Count",
+        "Visits in Last Year",
+        "Imaging Procedures Count",
+        "Surgical Procedures Count",
+        "Physiotherapy Procedures Count",
+        "Consultation Procedures Count",
+        "Lab Procedures Count",
+        "Had Major Procedure"
+      ],
       "metrics": {
-        "p90_coverage": 0.8955298013245033
+        "p90_coverage": 0.8954884105960265
       },
-      "intended_use": "Estimating a member's bad-year (90th percentile) cost for group planning.",
+      "intended_use": "Estimating a member's bad-year exposure for product and group planning.",
       "not_for": "Individual member pricing.",
-      "sklearn_version": "1.9.0",
-      "pandas_version": "3.0.5",
       "file": "models/costQ_p90.pkl",
       "recommended_for": "Bad-year (p90) cost estimation for group planning.",
       "renewal_legal": true
     },
     {
       "model_name": "costA_renewal_gamma",
-      "created_utc": "2026-08-19T07:22:16.745575+00:00",
-      "task": "regression (gamma loss, renewal-legal features)",
+      "created_utc": "2026-08-20T04:14:10+00:00",
+      "sklearn_version": "1.9.0",
+      "pandas_version": "3.0.5",
+      "random_state": 42,
+      "task": "regression (gamma loss, monotonic, renewal-legal features)",
       "target": "Annual Medical Cost",
       "n_train": 72479,
       "n_test": 24160,
@@ -309,15 +326,18 @@
         "undiagnosed_htn_flag",
         "early_retired_flag"
       ],
-      "excluded_same_period": [
-        "Claims Count",
-        "Visits in Last Year",
-        "Imaging Procedures Count",
-        "Surgical Procedures Count",
-        "Physiotherapy Procedures Count",
-        "Consultation Procedures Count",
-        "Lab Procedures Count",
-        "Had Major Procedure"
+      "engineered_inside_pipeline": [
+        "eng_metabolic_syndrome_score",
+        "eng_bp_stage",
+        "eng_undiagnosed_dyslipidemia",
+        "eng_comorbidity_load",
+        "eng_meds_per_condition",
+        "eng_days_per_admission",
+        "eng_chronic_x_age",
+        "eng_bmi_x_smoker",
+        "eng_deductible_to_income",
+        "eng_oop_exposure",
+        "eng_dependents_per_head"
       ],
       "excluded_leaky": [
         "Annual Premium",
@@ -328,27 +348,37 @@
         "Risk Score",
         "Is High Risk"
       ],
+      "excluded_same_period": [
+        "Claims Count",
+        "Visits in Last Year",
+        "Imaging Procedures Count",
+        "Surgical Procedures Count",
+        "Physiotherapy Procedures Count",
+        "Consultation Procedures Count",
+        "Lab Procedures Count",
+        "Had Major Procedure"
+      ],
       "metrics": {
-        "R2": 0.16688478055653666,
-        "MAE": 1767.1777520048465,
-        "mean_ratio": 0.9884967797435741,
-        "cv_r2_mean": 0.16551398961801245,
-        "cv_r2_sd": 0.004252663550478708,
-        "train_r2": 0.19773597109267116
+        "r2": 0.1653737399908164,
+        "mae": 1769.0688851207665,
+        "mean_ratio": 0.9903730560776655,
+        "cv_r2_mean": 0.1651204499486976,
+        "cv_r2_sd": 0.0036468000605734017
       },
-      "intended_use": "Expected cost for groups/segments; basis for a technical premium; runnable at renewal.",
+      "intended_use": "Expected cost for groups and segments; the basis for a technical premium. Runnable at renewal.",
       "not_for": "Pricing or underwriting decisions about an individual member.",
-      "sklearn_version": "1.9.0",
-      "pandas_version": "3.0.5",
       "file": "models/costA_renewal_gamma.pkl",
       "recommended_for": "What-if cost prediction at renewal (leakage-safe feature set).",
       "renewal_legal": true
     },
     {
       "model_name": "riskB_renewal_calibrated",
-      "created_utc": "2026-08-19T07:22:16.761178+00:00",
-      "task": "classification (calibrated)",
-      "target": "cost > 90th percentile",
+      "created_utc": "2026-08-20T04:14:10+00:00",
+      "sklearn_version": "1.9.0",
+      "pandas_version": "3.0.5",
+      "random_state": 42,
+      "task": "classification (calibrated probabilities)",
+      "target": "Annual Medical Cost above the 90th percentile",
       "n_train": 72479,
       "n_test": 24160,
       "features": [
@@ -393,15 +423,18 @@
         "undiagnosed_htn_flag",
         "early_retired_flag"
       ],
-      "excluded_same_period": [
-        "Claims Count",
-        "Visits in Last Year",
-        "Imaging Procedures Count",
-        "Surgical Procedures Count",
-        "Physiotherapy Procedures Count",
-        "Consultation Procedures Count",
-        "Lab Procedures Count",
-        "Had Major Procedure"
+      "engineered_inside_pipeline": [
+        "eng_metabolic_syndrome_score",
+        "eng_bp_stage",
+        "eng_undiagnosed_dyslipidemia",
+        "eng_comorbidity_load",
+        "eng_meds_per_condition",
+        "eng_days_per_admission",
+        "eng_chronic_x_age",
+        "eng_bmi_x_smoker",
+        "eng_deductible_to_income",
+        "eng_oop_exposure",
+        "eng_dependents_per_head"
       ],
       "excluded_leaky": [
         "Annual Premium",
@@ -412,21 +445,32 @@
         "Risk Score",
         "Is High Risk"
       ],
+      "excluded_same_period": [
+        "Claims Count",
+        "Visits in Last Year",
+        "Imaging Procedures Count",
+        "Surgical Procedures Count",
+        "Physiotherapy Procedures Count",
+        "Consultation Procedures Count",
+        "Lab Procedures Count",
+        "Had Major Procedure"
+      ],
       "metrics": {
-        "roc_auc": 0.758045198106674,
-        "brier": 0.0825670786067568,
-        "cv_auc_mean": 0.7575555190888305
+        "roc_auc": 0.7591940184714612,
+        "brier": 0.08249850838880886,
+        "brier_baseline": 0.09072911840472686,
+        "cv_auc_mean": 0.7573474068663693,
+        "precision_at_capacity": 0.308730493462674,
+        "recall_at_capacity": 0.3002461033634126
       },
-      "intended_use": "Ranking members for care-management enrolment at fixed capacity.",
-      "not_for": "Pricing, refusing cover, loading a premium, or disadvantaging a member.",
-      "operating_threshold": 0.23202830944615527,
+      "intended_use": "Ranking members for care-management enrolment at a fixed capacity.",
+      "not_for": "Pricing, refusing cover, loading a premium, or any decision that disadvantages a member.",
+      "operating_threshold": 0.23516710430508722,
       "threshold_scale": "calibrated probability",
-      "threshold_derived_on": "20% validation split of TRAIN, stratified",
+      "threshold_derived_on": "20% stratified validation split of the training members",
       "capacity_pct": 0.1,
-      "sklearn_version": "1.9.0",
-      "pandas_version": "3.0.5",
       "file": "models/riskB_renewal_calibrated.pkl",
-      "recommended_for": "What-if high-cost-risk scoring at renewal. Operating threshold 0.232 on calibrated probability at 10% capacity.",
+      "recommended_for": "What-if high-cost-risk scoring at renewal. Operating threshold 0.235 on calibrated probability at 10% capacity.",
       "renewal_legal": true
     }
   ],

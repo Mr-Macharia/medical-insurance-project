@@ -1,11 +1,15 @@
 """Model toolkit: live scoring with the renewal-legal production models.
 
 Models (joblib-compressed pickles, trained on scikit-learn 1.9.0 / pandas 3.0.5
-— exact pins in pyproject.toml; see data/meta/models.json):
-  - costA_renewal_gamma        expected annual medical cost (Gamma regression)
+— exact pins in pyproject.toml; see data/meta/models.json). The pipelines embed
+engineered features via a FunctionTransformer that references the top-level
+`model_features` module — agent/model_features.py must stay importable or
+joblib.load fails (see AGENTS.md):
+  - costA_renewal_gamma        expected annual medical cost (Gamma regression,
+                               monotonic constraints)
   - costQ_p90                  p90 "bad-year" cost (quantile GBM)
   - riskB_renewal_calibrated   P(cost > p90 threshold) — isotonic-calibrated GBM,
-                               operating threshold 0.232 at 10% capacity
+                               operating threshold 0.235 at 10% capacity
 
 score_member accepts the ~10 inputs a person would volunteer in conversation
 and fills the remaining renewal features with portfolio medians/modes,
@@ -123,7 +127,7 @@ class ModelTools(Toolkit):
 
         Returns:
             JSON: expected_annual_cost, bad_year_p90_cost, high_cost_probability,
-            flagged_for_care_management (prob >= 0.232 operating threshold),
+            flagged_for_care_management (prob >= 0.235 operating threshold),
             inputs_used, assumed_inputs, and the model guardrails. Present the
             numbers with the caveats — these are group-level statistical
             estimates, never individual pricing/underwriting decisions.
@@ -205,8 +209,8 @@ class ModelTools(Toolkit):
                 "guardrails": (
                     "Renewal-legal, group-level statistical estimates. NOT for "
                     "individual pricing, underwriting, or any decision that "
-                    "disadvantages a member. Cost model R^2 ~ 0.167; risk model "
-                    "ROC AUC ~ 0.758 (calibrated)."
+                    "disadvantages a member. Cost model R^2 ~ 0.165 (monotonic); "
+                    "risk model ROC AUC ~ 0.76 (calibrated)."
                 ),
             }
         )

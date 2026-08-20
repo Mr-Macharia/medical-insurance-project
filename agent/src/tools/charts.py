@@ -20,66 +20,73 @@ CHARTS_DIR = DATA_DIR / "charts"
 CHART_CATALOG = {
     "cost_distribution": (
         "How annual medical cost is distributed",
-        "Most members cost very little — a typical member's year costs about 2,103 — "
-        "but a small number of very large bills pulls the average up to 3,033. The "
-        "biggest single year: 65,725.",
+        "Median year costs 2,103; mean is 3,033 because a long tail pulls it up — "
+        "the most expensive single year was 65,725. On a log scale the spread is "
+        "symmetric: tail members continue the pattern, they don't break it.",
     ),
     "cost_concentration_lorenz": (
         "Cost concentration (Lorenz curve)",
-        "The most expensive 10% of members account for a third of all spending; the "
-        "top 20% account for half. Managing a small group means managing a big share "
-        "of the money.",
+        "Top decile carries 33.5% of spend; top two deciles 50.53% (Gini 0.4538). "
+        "Reaching a tenth of the book reaches a third of the money — that "
+        "concentration is what makes targeted care fundable. [CM / FIN]",
     ),
     "cost_drivers_eta2": (
         "What actually drives cost (effect-size league)",
-        "How many chronic conditions a member has explains cost better than anything "
-        "else (about 9% of all differences), then smoking (about 3%). Age, sex, "
-        "region, and income each explain less than 1%.",
+        "Chronic-condition count 8.76%, smoking 2.61%, major procedure 2.16%, age "
+        "cohort 1.55% — the only four above 1%. Everything demography, plan and "
+        "tier explains <0.1%; jointly they add -0.000 to R² on log cost. Honest "
+        "ceiling ~19% on log cost. [ACT]",
     ),
     "loss_ratio_by_tier": (
         "Loss ratio by network tier",
-        "Caveat: these loss ratios are arithmetic, not a verdict. Premiums in this "
-        "data were reconstructed by a formula that reproduces 99.997% of premiums "
-        "exactly, so the 5.18x loss ratio follows from that formula.",
+        "Premium = 200 + 0.01×Deductible + tier_rate×Cost (0.096/0.120/0.144/"
+        "0.174) reproduces 99.997% of premiums to the cent (max error 0.005, "
+        "R²=1.000). Loss ratio is circular here — premium is computed FROM cost. "
+        "[ACT / FIN]",
     ),
     "age_morbidity_gradient": (
         "Age x morbidity gradient",
-        "Costs climb as members get older — but how many chronic conditions a member "
-        "has matters far more than age alone.",
+        "Six of ten conditions rise with age (hypertension steepest); four are "
+        "flat. Conditions don't cluster — lift ≈1.00 across all 45 pairs — so "
+        "multi-morbidity costs by addition, not compounding. [ACT / CM]",
     ),
     "severity_vs_burden": (
-        "Severity vs clinical burden",
-        "Members with more chronic conditions don't just claim more often — each "
-        "individual claim also costs more. The number of conditions is the bigger "
-        "driver.",
+        "Severity vs portfolio burden",
+        "Severity barely moves across conditions; burden moves with prevalence. "
+        "Liver is worst per member (+1,039) yet drives only 2.1% of spend. "
+        "Hypertension drives 26.8% because it touches 20.4% of the book. "
+        "Prioritise by prevalence × cost. [CM / ACT]",
     ),
     "care_management_targeting": (
         "Care-management targeting map",
-        "If you're choosing who gets extra care support, start with members who were "
-        "hospitalized recently: one in four of them lands among the year's most "
-        "expensive 10% of members.",
+        "Hospitalised in last 3 years: 9.0% of book, 14.9% of spend, lands in top "
+        "decile 25.0% of the time (2.5× base) — the precision play. Hypertension: "
+        "20.4% / 26.8% / 16.6% — the volume play. Build both, as separate "
+        "interventions. [CM]",
     ),
     "cross_subsidy_heatmap": (
         "Cross-subsidy by age x chronic band",
-        "Young, healthy members pay in far more than they cost; older members with "
-        "conditions cost far more than they pay. The young and healthy quietly fund "
-        "the old and sick.",
+        "Young-and-healthy pay in far more than they cost; older members with "
+        "conditions cost far more than they pay. The gap is largest between 16-29 "
+        "with 0 conditions and 70+ with 2+ — the young quietly fund the old.",
     ),
     "affordability_burden": (
         "Affordability: premium burden by income quintile",
-        "The premium bites hardest at the bottom: the poorest fifth of members spend "
-        "about 4% of their income on it — nearly nine times the share the richest "
-        "fifth pays (about 0.5%).",
+        "Q1 median income 13,000 pays 3.96% of it on premium; Q5 at 101,200 pays "
+        "0.45% — the poorest fifth pays ~9× the share the richest fifth pays. "
+        "Premium never considered income. [FIN / PROD]",
     ),
     "region_exposure": (
         "Regional exposure",
-        "Members are spread across all five regions, and almost nothing about cost "
-        "changes between them — geography explains less than 1% of cost differences.",
+        "Median cost varies ~2% across five regions; mean chronic-condition count "
+        "differs in the second decimal. Nothing about the member predicts which "
+        "region they're in for cost. Where to sell, not what to charge. [NET / ACT]",
     ),
     "bad_year_by_age": (
         "Bad-year cost as share of income, by age",
-        "In the worst 1% of years, a young member's medical bills equal about 29% of "
-        "their annual income. At 70+, it's almost half a year's income.",
+        "Catastrophic year (p99) is 29.0% of median income at 16-29, 47.0% at 70+. "
+        "Even the young face an unaffordable bad year — market catastrophe cover "
+        "on volatility, not expected cost. [PROD]",
     ),
 }
 

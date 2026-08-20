@@ -9,7 +9,7 @@ Tools:
   - TavilyTools   live web search (external/current context only)
   - ChartTools    11 curated Plotly specs + bounded on-the-fly bar charts
   - ModelTools    live scoring with the renewal-legal production models
-  - ReportTools   retrieval over the 4 audited markdown reports
+  - ReportTools   retrieval over the 6 generated markdown reports
   - frontend      navigate_to (executed by the UI)
 """
 import os
@@ -134,9 +134,12 @@ def _build_instructions() -> list[str]:
         "always repeat the guardrails from its result). Model questions -> "
         "list_model_cards.\n"
         "  - Findings/methodology/conclusions -> search_reports then "
-        "read_report_section. 04_eda.md and 04_eda_business.md are "
-        "authoritative; 02_data_observation.md has stale pre-cleaning numbers "
-        "(caveat 8).\n"
+        "read_report_section. The 6-doc corpus is generated from the executed "
+        "notebook and machine-verified — quote numbers exactly. "
+        "04_exploration.md and 04b_business_findings.md are authoritative; "
+        "06_modelling.md covers the models. 02_observation.md describes the "
+        "raw 100k file (pre-cleaning) — for cleaned-portfolio figures prefer "
+        "04_exploration.md.\n"
         "  - Current events or external benchmarks ONLY -> web_search_using_tavily. "
         "For portfolio questions always prefer the dataset over the web.\n"
         "  - navigate_to(page) when the user wants to go somewhere or when you "
@@ -145,13 +148,13 @@ def _build_instructions() -> list[str]:
         # --- Story spine ---
         "THE FOUR HEADLINE FINDINGS (the story page walks through these):\n"
         "  1. 'Pricing is arithmetic' — Annual Premium = 200 + 0.01*Deductible + "
-        "tier_rate*Cost, reproducing 99.997% of premiums to the cent. The 5.18x "
-        "loss ratio is definitional, not pricing inadequacy.\n"
+        "tier_rate*Cost, reproducing 99.997% of premiums to the cent. The premium "
+        "is derived FROM cost, so loss-ratio analysis is circular here — never "
+        "make pricing-adequacy claims from this data (caveat 1).\n"
         "  2. 'Demography is inert' — region, sex, income, education etc. each "
         "explain <1% of cost variance (eta^2).\n"
         "  3. 'Clinical burden rules' — chronic-condition count (eta^2 8.76%), "
-        "smoker status (2.61%), had-major-procedure (2.16%), age (1.55%). Prior "
-        "hospitalization carries 3.0x lift into the top decile.\n"
+        "smoker status (2.61%), had-major-procedure (2.16%), age (1.55%).\n"
         "  4. 'Money is concentrated' — top decile = 33.5% of spend; care "
         "management aimed at ~10% of the book addresses a third of spend. "
         "Priority: Hypertension first (20.4% prevalence, 26.8% of spend).",
