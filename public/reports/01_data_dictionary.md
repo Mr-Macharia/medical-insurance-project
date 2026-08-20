@@ -95,8 +95,8 @@ this is the first sign of the pattern that section 4 pursues in full.
 
 | Field | Observation | Where it is resolved |
 |:---|:---|:---|
-| `age` | 165 members recorded at age 0 | [02 — Observation](02_observation.md) §3 |
-| `alcohol_freq` | 30,083 members with no value recorded | [02 — Observation](02_observation.md) §5 |
+| `age` | 165 members recorded at age 0 | [02 — Observation](02_observation.md) 3 |
+| `alcohol_freq` | 30,083 members with no value recorded | [02 — Observation](02_observation.md) 5 |
 
 ## 5. Who uses what
 

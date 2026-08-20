@@ -82,6 +82,8 @@ export function AppShell({
         <CopilotHooks page={page} suggestions={suggestions} />
         {!isChatPage && (
           <CopilotPopup
+            width={520}
+            height="72vh"
             labels={{
               modalHeaderTitle: "Medical Insurance Copilot",
               welcomeMessageText:

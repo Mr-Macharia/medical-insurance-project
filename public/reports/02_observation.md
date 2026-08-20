@@ -13,7 +13,7 @@ One field of 54 has missing data: `alcohol_freq`, blank for **30,083 members**
 (30.08% of the book). Every other field is complete.
 
 Missing data concentrated in exactly one field is not transfer damage — that would scatter gaps
-across many columns. It points at the collection instrument, which §5 confirms.
+across many columns. It points at the collection instrument, which 5 confirms.
 
 ## 2. Numeric ranges
 
@@ -199,4 +199,4 @@ members and evenly spread across every observable group, did not fail to record 
 > **CM action.** The undiagnosed group is diabetic on the evidence of its own lab result with no
 > flag recorded. These records are not broken and no cleaning rule touches them — this is a
 > clinical follow-up gap. Sized honestly in
-> [04B — Business findings](04b_business_findings.md) §D.
+> [04B — Business findings](04b_business_findings.md) D.

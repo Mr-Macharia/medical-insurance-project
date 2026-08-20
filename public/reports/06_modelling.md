@@ -3,7 +3,7 @@
 > **Frame:** `df_ml` — 40 renewal-legal columns plus 11 engineered features  
 > **Split:** 72,479 training members, 24,160 held out  
 > **Artefacts:** `updated_models/*.pkl` with metadata sidecars  
-> **Ceiling:** [04 — Exploration](04_exploration.md) §2 puts the honest ceiling near 0.19 on log cost
+> **Ceiling:** [04 — Exploration](04_exploration.md) 2 puts the honest ceiling near 0.19 on log cost
 
 ---
 
@@ -64,7 +64,7 @@ training.
 | Renewal-legal only | 0.2056 |
 
 No information about any member arrives between those two runs. The first model was handed
-`annual_premium` and inverted the formula from [04 — Exploration](04_exploration.md) §1.
+`annual_premium` and inverted the formula from [04 — Exploration](04_exploration.md) 1.
 
 > **Caveat stated plainly:** leakage does not look like a mistake, it looks like success. A model
 > reporting 0.9994 passes a review that
@@ -152,7 +152,7 @@ essentially no accuracy.
 
 The cross-validated score flattens well before the full dataset. **More members of the same kind
 would not help** — the ceiling is information, not sample size, and
-[04 — Exploration](04_exploration.md) §2 reached the same ceiling independently.
+[04 — Exploration](04_exploration.md) 2 reached the same ceiling independently.
 
 ### Constraints and attribution
 
@@ -261,7 +261,7 @@ and age band:
 > **Governance note.** Cost bias sits within a few points of zero and ranking quality is stable
 > across sex and region. Before deployment this should be rerun on the actual enrolment list rather
 > than on a random split, and the affordability finding in
-> [04B](04b_business_findings.md) §H reviewed with compliance. **UW / PROD**
+> [04B](04b_business_findings.md) H reviewed with compliance. **UW / PROD**
 
 ## 6. Cross-subsidy
 
@@ -357,7 +357,7 @@ a time.
    same-period cost rather than forecasting the next year. Deployment needs several years of history
    and a test on a later year than the one trained on.
 2. **The ceiling is genuine.** 0.165 cross-validated, and
-   [04 — Exploration](04_exploration.md) §2 reached the same place by a different route. A much
+   [04 — Exploration](04_exploration.md) 2 reached the same place by a different route. A much
    higher score means checking the feature contract first.
 3. **The data is synthetic.** The independence structure that makes these models honest also caps
    what they can learn.

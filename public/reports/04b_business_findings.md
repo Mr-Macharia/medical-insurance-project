@@ -14,7 +14,7 @@ addressed to the function that would act on it. Where the data cannot answer, th
 
 ---
 
-# §A — Who is in this book?
+# A — Who is in this book?
 
 |  | value |
 |:---|---:|
@@ -50,7 +50,7 @@ addressed to the function that would act on it. Where the data cannot answer, th
 
 ---
 
-# §B — Why do unemployed members buy cover?
+# B — Why do unemployed members buy cover?
 
 |  | Members | Share (%) |
 |:---|---:|---:|
@@ -67,7 +67,7 @@ addressed to the function that would act on it. Where the data cannot answer, th
 
 ---
 
-# §C — Which condition should care management target?
+# C — Which condition should care management target?
 
 |  | condition | members | prevalence % | extra cost per member | % of all spend |
 |---:|:---|---:|---:|---:|---:|
@@ -93,7 +93,7 @@ prevalence rather than with cost per member.
 
 ---
 
-# §D — The undiagnosed diabetics
+# D — The undiagnosed diabetics
 
 |  | Members | Share of book (%) | Share of spend (%) |
 |:---|---:|---:|---:|
@@ -110,7 +110,7 @@ prevalence rather than with cost per member.
 
 ---
 
-# §E — Does the product ladder deliver anything?
+# E — Does the product ladder deliver anything?
 
 |  | members | median_premium | provider_quality | tenure_years | policy_changes | visits | member pays % | share of book % |
 |:---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -132,7 +132,7 @@ median tenure on Platinum is *shorter* than on the other three.
 
 ---
 
-# §F — Does geography change consumption?
+# F — Does geography change consumption?
 
 ![Utilisation by settlement type](assets/v2_16_consumption_by_settlement.png)
 
@@ -143,7 +143,7 @@ median tenure on Platinum is *shorter* than on the other three.
 
 ---
 
-# §G — Who should be enrolled first?
+# G — Who should be enrolled first?
 
 |  | cohort | members | % of book | % of spend | % in top decile |
 |---:|:---|---:|---:|---:|---:|
@@ -169,7 +169,7 @@ expensive decile at two and a half times the base rate.
 
 ---
 
-# §H — Can members afford this?
+# H — Can members afford this?
 
 |  | members | median_income | median_premium |
 |:---|---:|---:|---:|
@@ -191,7 +191,7 @@ Median income rises nearly eightfold across the quintiles. Median premium is fla
 
 ---
 
-# §I — Which age group needs cover most?
+# I — Which age group needs cover most?
 
 |  | members | income | typical_year | bad_year | catastrophic_year | catastrophe gap | catastrophe as % of median income |
 |:---|---:|---:|---:|---:|---:|---:|---:|
@@ -217,7 +217,7 @@ at **every** age.
 
 ---
 
-# §J — What this dataset cannot answer
+# J — What this dataset cannot answer
 
 | Question | Why not |
 |:---|:---|

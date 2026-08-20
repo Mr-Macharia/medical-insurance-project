@@ -213,12 +213,16 @@ export default function ReportPage() {
                       const target = DOCS.find((d) => href === d.id || href.endsWith(d.id));
                       if (target) {
                         return (
-                          <button
-                            onClick={() => setActiveId(target.id)}
-                            className="font-semibold text-teal-700 hover:text-teal-800 hover:underline"
+                          <a
+                            href="#"
+                            onClick={(e) => {
+                              e.preventDefault();
+                              setActiveId(target.id);
+                            }}
+                            className="font-semibold text-teal-700 hover:text-teal-800 hover:underline cursor-pointer"
                           >
                             {children}
-                          </button>
+                          </a>
                         );
                       }
                       return <span className="font-medium text-slate-700">{children}</span>;
