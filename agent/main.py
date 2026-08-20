@@ -29,6 +29,7 @@ app = gr.mount_gradio_app(
     app,
     build_explorer(),
     path="/gradio",
+    root_path="/gradio",
     theme=EXPLORER_THEME,
     css=EXPLORER_CSS,
     footer_links=[],  # embedded in an iframe — keep the chrome minimal

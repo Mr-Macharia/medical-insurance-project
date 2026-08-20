@@ -2,6 +2,11 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   typescript: { ignoreBuildErrors: true },
+  // Gradio serves relative assets (./assets/*), so its page MUST be served at
+  // /gradio/ — at /gradio those resolve to /assets/* and 404. Next's default
+  // trailing-slash normalisation would 308 /gradio/ back to /gradio and break
+  // them, so opt out and let the rewrite proxy the slashed path through.
+  skipTrailingSlashRedirect: true,
   serverExternalPackages: ["pino", "thread-stream"],
   // Same-origin proxy for the Gradio slice explorer in the single-container
   // deploy: the agent serves /gradio on the internal port, browsers can only
@@ -9,6 +14,14 @@ const nextConfig: NextConfig = {
   // http://localhost:8000/gradio unless NEXT_PUBLIC_EXPLORER_URL=/gradio).
   async rewrites() {
     return [
+      // Bare /gradio must map to the agent's trailing-slash URL directly.
+      // Without this, Gradio answers with its own redirect whose Location is
+      // the absolute internal address (http://127.0.0.1:8000/...), which Next
+      // passes through to the browser — unreachable outside the container.
+      {
+        source: "/gradio",
+        destination: "http://127.0.0.1:8000/gradio/",
+      },
       {
         source: "/gradio/:path*",
         destination: "http://127.0.0.1:8000/gradio/:path*",

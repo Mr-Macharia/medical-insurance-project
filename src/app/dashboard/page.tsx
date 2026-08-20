@@ -14,8 +14,11 @@ const SUGGESTIONS = [
 ];
 
 // Gradio slice explorer, served by the agent process (same FastAPI app).
-const EXPLORER_URL =
-  process.env.NEXT_PUBLIC_EXPLORER_URL ?? "http://localhost:8000/gradio";
+// Trailing slash is load-bearing: Gradio's bundle references ./assets/*, which
+// only resolve correctly when the document itself is served at .../gradio/.
+const EXPLORER_URL = (
+  process.env.NEXT_PUBLIC_EXPLORER_URL ?? "http://localhost:8000/gradio"
+).replace(/\/?$/, "/");
 
 function ChartGridCard({ id, title, insight }: { id: string; title: string; insight: string }) {
   const [spec, setSpec] = useState<ChartSpec | null>(null);
