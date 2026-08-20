@@ -7,7 +7,7 @@
 #   /app/agent      FastAPI/Agno agent on internal :8000 (/agui, /gradio, /health)
 # Browsers reach the agent's Gradio explorer through the /gradio rewrite in
 # next.config.ts, and the CopilotKit runtime reaches /agui server-side via
-# AGENT_URL=http://localhost:8000.
+# AGENT_URL=http://127.0.0.1:8000.
 #
 # Railway: set service variables BEFORE first build — COPILOTKIT_LICENSE_TOKEN
 # is a build ARG because NEXT_PUBLIC_COPILOTKIT_THREADS_ENABLED is baked into
@@ -62,7 +62,7 @@ COPY public ./public
 COPY entrypoint.sh ./
 
 ENV PATH="/app/agent/.venv/bin:$PATH" \
-    AGENT_URL="http://localhost:8000" \
+    AGENT_URL="http://127.0.0.1:8000" \
     NODE_ENV=production \
     NEXT_TELEMETRY_DISABLED=1
 
