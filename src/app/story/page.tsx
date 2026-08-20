@@ -27,9 +27,9 @@ const CHAPTERS: Chapter[] = [
   {
     n: 1,
     title: "Pricing is arithmetic",
-    kicker: "Is the premium a price? — No, it's a formula",
+    kicker: "Is the premium a price? No, it's a formula",
     body: [
-      "Question the business asked: did pricing cover risk? Evidence: premium correlates with eventual cost at 0.965, while the strongest clinical field reaches 0.30 — the ordering is backwards. Premium sorts into four straight lines, one per tier (Bronze 0.096 / Silver 0.120 / Gold 0.144 / Platinum 0.174), with no scatter by health. The implied formula annual_premium = 200 + 0.01×Deductible + tier_rate×Annual Medical Cost reproduces 99.997% of premiums to the cent (worst error 0.005, R² 1.000). No member attribute moves anyone off their tier line.",
+      "Question: did pricing cover risk? Evidence: premium correlates with eventual cost at 0.965, while the strongest clinical field reaches 0.30 (the ordering is backwards). Premium sorts into four straight lines, one per tier (Bronze 0.096 / Silver 0.120 / Gold 0.144 / Platinum 0.174), with no scatter by health. The implied formula annual_premium = 200 + 0.01×Deductible + tier_rate×Annual Medical Cost reproduces 99.997% of premiums to the cent (worst error 0.005, R² 1.000). No member attribute moves anyone off their tier line.",
       "Answer: premium is a contribution computed FROM cost, after cost is known — not a risk judgement. Loss-ratio analysis is circular here, pricing adequacy cannot be assessed, and every premium-derived field is barred from modelling. Every other chapter is therefore about cost, not price. [ACT / FIN]",
       "Ask the copilot to show the formula chart and explain why this dataset can never tell you whether pricing 'worked'.",
     ],
