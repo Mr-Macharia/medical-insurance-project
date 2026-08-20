@@ -55,3 +55,6 @@ __pycache__/
 # local agent docs
 AGENTS.md
 DEMO_CHEATSHEET.md
+
+# Local session store (SQLite fallback when DATABASE_URL is unset)
+agent/data/sessions.db

@@ -12,6 +12,10 @@ dependencies = [
   "ag-ui-protocol>=0.1.8",
   "packaging>=25.0.0",
   "python-dotenv>=1.0.0",
+  # Server-side session/thread storage (src/session.py): SQLAlchemy is agno's
+  # db layer, psycopg 3 the Postgres driver used in deployment.
+  "sqlalchemy>=2.0.0",
+  "psycopg[binary]>=3.2.0",
   # --- Medical Insurance Demo additions ---
   # Exact pins: the production .pkl pipelines were trained with these versions
   # (see agent/data/meta/models.json version_pins). Do NOT upgrade.

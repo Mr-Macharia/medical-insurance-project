@@ -5,7 +5,8 @@ insurance portfolio, exposed over AG-UI via AgentOS (see main.py) and wired to
 the CopilotKit frontend.
 
 Tools:
-  - DuckDbTools   read-only SQL over the clean parquet (view: members)
+  - DuckDbTools   read-only SQL over the clean parquet (view: members),
+                  async + cursor-isolated (see tools/duckdb_async.py)
   - TavilyTools   live web search (external/current context only)
   - ChartTools    11 curated Plotly specs + bounded on-the-fly bar charts
   - ModelTools    live scoring with the renewal-legal production models
@@ -13,15 +14,19 @@ Tools:
   - frontend      navigate_to (executed by the UI)
 """
 import os
+from dataclasses import dataclass
+from typing import Any, Dict
 
 from agno.agent.agent import Agent
 from agno.models.deepseek import DeepSeek
-from agno.tools.duckdb import DuckDbTools
+from agno.models.message import Message
 from agno.tools.tavily import TavilyTools
 from dotenv import load_dotenv
 
 from .config import get_db, kpis, schema_registry
+from .session import build_session_db
 from .tools.charts import CHART_CATALOG, ChartTools
+from .tools.duckdb_async import ConcurrentDuckDbTools
 from .tools.frontend import navigate_to
 from .tools.models import ModelTools
 from .tools.reports import ReportTools
@@ -161,11 +166,42 @@ def _build_instructions() -> list[str]:
     ]
 
 
+@dataclass
+class ThinkingDeepSeek(DeepSeek):
+    """DeepSeek that echoes `reasoning_content` back on assistant turns.
+
+    Agno captures the model's `reasoning_content` onto the assistant Message
+    (models/base.py) but its OpenAI-compatible `_format_message` only emits
+    role/content/name/tool_call_id/tool_calls — so the field is dropped on the
+    next request. deepseek-v4-flash's thinking mode rejects that with
+
+        400 The `reasoning_content` in the thinking mode must be passed back
+            to the API.
+
+    which surfaces mid-stream, tearing down the SSE connection and reaching the
+    UI as "Agent execution failed: TypeError: fetch failed". Re-attaching the
+    field keeps thinking-mode tool loops and multi-turn history valid.
+    """
+
+    def _format_message(
+        self, message: Message, compress_tool_results: bool = False
+    ) -> Dict[str, Any]:
+        message_dict = super()._format_message(message, compress_tool_results)
+        if message.role == "assistant" and message.reasoning_content:
+            message_dict["reasoning_content"] = message.reasoning_content
+        return message_dict
+
+
 agent = Agent(
     name="Medical Insurance Demo Agent",
-    model=DeepSeek(id="deepseek-v4-flash"),
+    model=ThinkingDeepSeek(id="deepseek-v4-flash"),
+    db=build_session_db(),
+    # Thread history lives server-side, keyed by the AG-UI thread_id (which the
+    # Agno AG-UI router passes through as session_id) and the caller's user_id.
+    add_history_to_context=True,
+    num_history_runs=10,
     tools=[
-        DuckDbTools(
+        ConcurrentDuckDbTools(
             connection=get_db(),
             exclude_tools=[
                 "export_table_to_path",

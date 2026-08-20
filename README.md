@@ -47,6 +47,8 @@ DEEPSEEK_API_KEY=...            # agent model
 TAVILY_API_KEY=...              # web search tool
 COPILOTKIT_LICENSE_TOKEN=...    # enables hosted Intelligence (threads)
 AGENT_URL=http://localhost:8000 # UI -> agent wiring (default)
+DATABASE_URL=                   # Postgres for agent session/thread history;
+                                # unset -> local SQLite at agent/data/sessions.db
 ```
 
 ## Run (dev)
