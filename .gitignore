@@ -47,3 +47,7 @@ next-env.d.ts
 agent/venv/
 __pycache__/
 .venv/
+
+# local CopilotKit project state
+.copilotkit/
+

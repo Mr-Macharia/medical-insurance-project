@@ -4,7 +4,8 @@
 
 AI-native showcase of a 96,639-member medical-insurance portfolio analysis
 (source project: `C:\Gichogu\Programming\Data-Science-Interview-Project`).
-Next.js UI + CopilotKit v2 + Python Agno agent. Localhost-first demo; Vercel+Railway deploy later.
+Next.js UI + CopilotKit v2 + Python Agno agent. Deploys as ONE Railway
+container (see Deployment); localhost dev unchanged.
 
 ## Layout
 
@@ -65,6 +66,28 @@ Next.js UI + CopilotKit v2 + Python Agno agent. Localhost-first demo; Vercel+Rai
 - Theme: teal `#0e7490` family via CSS vars in `globals.css` — no hard-coded hex in pages.
 - Loss ratio (5.18) is arithmetic by construction (premium formula reproduces 99.997%) —
   any agent/prompt/UI text must preserve that caveat.
+
+## Deployment (Railway, single container)
+
+- Root `Dockerfile` (multi-stage): stage 1 builds the UI (`npm ci
+  --ignore-scripts` + `next build`); stage 2 = node:22-slim + uv binary,
+  `uv sync --locked` in `agent/` (managed CPython 3.14 via `UV_PYTHON=3.14`),
+  prod-only node_modules, `entrypoint.sh` runs both processes.
+- `entrypoint.sh`: agent on internal :8000, `next start` on public `$PORT`.
+- Browsers never see :8000 — the dashboard's Gradio iframe uses
+  `NEXT_PUBLIC_EXPLORER_URL=/gradio` and `next.config.ts` rewrites
+  `/gradio/*` → `http://127.0.0.1:8000/gradio/*` (Gradio 6 queue is SSE, so
+  the HTTP rewrite proxies it; dev is unaffected — iframe default stays
+  `localhost:8000/gradio`).
+- Server-side agent traffic stays in-container via `AGENT_URL=http://localhost:8000`.
+- **Set `COPILOTKIT_LICENSE_TOKEN` on Railway BEFORE first build** — it's a
+  Docker `ARG`; `NEXT_PUBLIC_COPILOTKIT_THREADS_ENABLED` is baked at build
+  time (see next.config.ts). Also set `DEEPSEEK_API_KEY`, `TAVILY_API_KEY`.
+  Leave `INTELLIGENCE_API_URL`/`INTELLIGENCE_GATEWAY_WS_URL` unset (managed
+  Intelligence). `identifyUser` is a demo stub — all visitors share one
+  thread history until real auth lands.
+- `.dockerignore` keeps `.env*`, `.venv`, `node_modules`, `.copilotkit/` out
+  of the image. Secrets must never be committed (`.env*` is gitignored).
 
 ## Environment / tooling gotchas (Windows)
 

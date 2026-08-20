@@ -1,0 +1,22 @@
+# Docker build context — keep the image lean and secrets out.
+
+.git
+.next
+node_modules
+
+# Python local envs / caches (rebuilt in-image via `uv sync --locked`)
+.venv
+agent/.venv
+__pycache__
+**/__pycache__
+
+# Local state / secrets
+.env
+.env.*
+!.env.example
+.copilotkit/
+
+# Local-only artifacts
+fixtures/
+*.log
+.DS_Store
