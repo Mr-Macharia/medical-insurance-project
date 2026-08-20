@@ -32,6 +32,7 @@ const PAGE_PATHS: Record<string, string> = {
   story: "/story",
   dashboard: "/dashboard",
   report: "/report",
+  notebook: "/notebook",
   playground: "/playground",
   chat: "/chat",
 };
@@ -42,6 +43,7 @@ const PAGE_HINTS: Record<string, string> = {
   story: "four-chapter plain-language narrative with charts; anchors #chapter-1..4",
   dashboard: "embedded slice explorer (self-serve filters) plus all 11 curated charts",
   report: "the full business brief (generated, machine-verified markdown report)",
+  notebook: "the source analysis notebook rendered cell by cell, with a .ipynb download",
   playground: "member scoring form plus five clickable model-explainer cards",
   chat: "the main chat workspace",
 };
@@ -51,6 +53,7 @@ const NAV = [
   { id: "story", href: "/story", label: "Story" },
   { id: "dashboard", href: "/dashboard", label: "Dashboard" },
   { id: "report", href: "/report", label: "Report" },
+  { id: "notebook", href: "/notebook", label: "Notebook" },
   { id: "playground", href: "/playground", label: "Playground" },
   { id: "chat", href: "/chat", label: "💬 Chat with Copilot" },
 ];

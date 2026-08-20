@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
@@ -66,6 +67,22 @@ export default function ReportPage() {
             renewal trio. Cross-links inside each doc resolve here; figures live under{" "}
             <span className="font-mono">/figures/</span>.
           </p>
+
+          <div className="mt-5 flex flex-wrap items-center gap-3">
+            <Link
+              href="/notebook"
+              className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-bold text-slate-700 transition hover:border-slate-300 hover:bg-slate-50"
+            >
+              Read the source notebook
+            </Link>
+            <a
+              href="/notebook.ipynb"
+              download="medical-insurance-analysis.ipynb"
+              className="inline-flex items-center gap-2 rounded-xl bg-teal-700 px-4 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-teal-800"
+            >
+              Download notebook (.ipynb)
+            </a>
+          </div>
         </header>
 
         {/* Doc switcher */}

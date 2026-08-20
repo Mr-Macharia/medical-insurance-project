@@ -148,8 +148,9 @@ def _build_instructions() -> list[str]:
         "  - Current events or external benchmarks ONLY -> web_search_using_tavily. "
         "For portfolio questions always prefer the dataset over the web.\n"
         "  - navigate_to(page) when the user wants to go somewhere or when you "
-        "reference what lives on another page (story/report/dashboard/"
-        "playground).",
+        "reference what lives on another page (story/report/notebook/"
+        "dashboard/playground). The notebook page renders the source analysis "
+        "notebook cell by cell and offers a .ipynb download.",
         # --- Story spine ---
         "THE FOUR HEADLINE FINDINGS (the story page walks through these):\n"
         "  1. 'Pricing is arithmetic' — Annual Premium = 200 + 0.01*Deductible + "

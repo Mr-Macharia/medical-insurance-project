@@ -14,7 +14,7 @@ def navigate_to(page: str, section: str = ""):
     dashboard") or when a chart/report you're discussing lives there.
 
     Args:
-        page: One of: overview, story, dashboard, report, playground.
+        page: One of: overview, story, dashboard, report, notebook, playground.
         section: Optional section/chapter anchor within the page (e.g. a story
             chapter number like "1"-"4", or a chart id on the dashboard).
     """
